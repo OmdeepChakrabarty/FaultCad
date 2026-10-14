@@ -1,0 +1,45 @@
+{
+ "id": "marine-gearbox-proxy",
+ "type": "component",
+ "category": "drives",
+ "label": "Conceptual reduction gearbox (proxy)",
+ "summary": "Educational proxy; ratio example only.",
+ "parameters": {
+  "ratio": {
+   "value": 2.5,
+   "unit": "ratio"
+  }
+ },
+ "geometry": {
+  "bbox_mm": [
+   260,
+   200,
+   240
+  ],
+  "volume_mm3": null
+ },
+ "asset": {
+  "preview_glb": "assets/previews/marine-gearbox-proxy.glb"
+ },
+ "interfaces": [],
+ "connections": {
+  "accepts": [
+   "engine-block-proxy"
+  ],
+  "mates_with": [
+   "coupling-100mm"
+  ],
+  "joint": "conceptual"
+ },
+ "governing": {
+  "principles": [
+   "PR-GTR-01",
+   "PR-ASM-01"
+  ]
+ },
+ "checks": [],
+ "provenance": {
+  "source": "authored parametric conceptual proxy (no real part)",
+  "license": "CC0-1.0"
+ }
+}

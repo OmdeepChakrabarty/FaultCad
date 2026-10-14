@@ -1,0 +1,44 @@
+{
+ "id": "thrust-bearing-100mm",
+ "type": "component",
+ "category": "bearings",
+ "label": "Thrust/pillow block 100",
+ "summary": "Conceptual bearing support.",
+ "parameters": {
+  "bore_mm": {
+   "value": 50
+  }
+ },
+ "geometry": {
+  "bbox_mm": [
+   140,
+   100,
+   80
+  ],
+  "volume_mm3": null
+ },
+ "asset": {
+  "preview_glb": "assets/previews/thrust-bearing-100mm.glb"
+ },
+ "interfaces": [],
+ "connections": {
+  "accepts": [
+   "propeller-shaft-proxy"
+  ],
+  "mates_with": [
+   "propeller-shaft-proxy",
+   "silent-mount-400"
+  ],
+  "joint": "conceptual"
+ },
+ "governing": {
+  "principles": [
+   "PR-BRG-01"
+  ]
+ },
+ "checks": [],
+ "provenance": {
+  "source": "authored parametric conceptual proxy (no real part)",
+  "license": "CC0-1.0"
+ }
+}

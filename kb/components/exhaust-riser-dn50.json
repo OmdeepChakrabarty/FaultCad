@@ -1,0 +1,41 @@
+{
+ "id": "exhaust-riser-dn50",
+ "type": "component",
+ "category": "exhaust",
+ "label": "Exhaust riser DN50",
+ "summary": "Conceptual exhaust riser.",
+ "parameters": {
+  "DN": {
+   "value": 50
+  }
+ },
+ "geometry": {
+  "bbox_mm": [
+   60,
+   60,
+   200
+  ],
+  "volume_mm3": null
+ },
+ "asset": {
+  "preview_glb": "assets/previews/exhaust-riser-dn50.glb"
+ },
+ "interfaces": [],
+ "connections": {
+  "accepts": [
+   "engine-block-proxy"
+  ],
+  "mates_with": [],
+  "joint": "conceptual"
+ },
+ "governing": {
+  "principles": [
+   "PR-THM-01"
+  ]
+ },
+ "checks": [],
+ "provenance": {
+  "source": "authored parametric conceptual proxy (no real part)",
+  "license": "CC0-1.0"
+ }
+}

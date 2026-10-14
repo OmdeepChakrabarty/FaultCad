@@ -1,0 +1,43 @@
+{
+ "id": "ground-link-150",
+ "type": "component",
+ "category": "linkages",
+ "label": "Ground link 150 mm (virtual)",
+ "summary": "Nominal base link for the four-bar demo; not a physical part.",
+ "parameters": {
+  "length_mm": 150
+ },
+ "geometry": {
+  "bbox_mm": [
+   150,
+   10,
+   5
+  ],
+  "volume_mm3": null
+ },
+ "asset": {
+  "preview_glb": "assets/previews/ground-link-150.glb"
+ },
+ "interfaces": [],
+ "connections": {
+  "accepts": [],
+  "mates_with": [
+   "lever-arm-80",
+   "coupler-link-120"
+  ],
+  "joint": "fixed-ground"
+ },
+ "governing": {
+  "principles": [
+   "PR-4BAR-01",
+   "PR-DOF-01"
+  ]
+ },
+ "checks": [
+  "conceptual only"
+ ],
+ "provenance": {
+  "source": "authored conceptual proxy",
+  "license": "CC0-1.0"
+ }
+}

@@ -25,7 +25,7 @@
  "graph": {
   "parts": [
    {
-    "part": "ground (150 mm, virtual)",
+    "part": "ground-link-150",
     "quantity": 1,
     "role": "ground"
    },
@@ -114,5 +114,67 @@
  "provenance": {
   "source": "authored",
   "license": "CC0-1.0"
+ },
+ "placements": {
+  "ground-link": {
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "description": "virtual ground, 150 mm"
+  },
+  "crank": {
+   "pos": [
+    0,
+    0,
+    5
+   ],
+   "description": "coupled to ground pivot"
+  },
+  "coupler": {
+   "pos": [
+    30,
+    60,
+    10
+   ]
+  },
+  "rocker": {
+   "pos": [
+    150,
+    0,
+    15
+   ]
+  },
+  "pin-6mm": [
+   {
+    "pos": [
+     0,
+     0,
+     5
+    ]
+   },
+   {
+    "pos": [
+     60,
+     0,
+     5
+    ]
+   },
+   {
+    "pos": [
+     180,
+     0,
+     10
+    ]
+   },
+   {
+    "pos": [
+     150,
+     0,
+     15
+    ]
+   }
+  ]
  }
 }

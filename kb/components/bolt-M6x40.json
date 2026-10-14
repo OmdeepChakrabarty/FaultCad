@@ -1,0 +1,50 @@
+{
+ "id": "bolt-M6x40",
+ "type": "component",
+ "category": "fasteners",
+ "label": "Hex bolt M6 x 40",
+ "summary": "Fastener for the DN25 flanged joint. Demo part; no torque value given.",
+ "parameters": {
+  "thread": "M6",
+  "length_mm": 40
+ },
+ "geometry": {
+  "bbox_mm": [
+   10,
+   10,
+   40
+  ],
+  "volume_mm3": null
+ },
+ "asset": {
+  "step": "assets/cad/bolt-M6x40.step",
+  "preview_glb": "assets/previews/bolt-M6x40.glb"
+ },
+ "interfaces": [
+  {
+   "kind": "fastener",
+   "spec": {
+    "size": "M6",
+    "length_mm": 40
+   }
+  }
+ ],
+ "connections": {
+  "accepts": [],
+  "mates_with": [
+   "pipe-flange-dn25",
+   "valve-body-dn25"
+  ],
+  "joint": "bolted-flange"
+ },
+ "governing": {
+  "principles": [
+   "PR-FST-01"
+  ]
+ },
+ "checks": [],
+ "provenance": {
+  "source": "authored conceptual proxy for this KB",
+  "license": "CC0-1.0"
+ }
+}

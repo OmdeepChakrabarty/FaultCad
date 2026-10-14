@@ -1,0 +1,45 @@
+{
+ "id": "engine-block-proxy",
+ "type": "component",
+ "category": "engines",
+ "label": "Conceptual engine block (proxy)",
+ "summary": "Educational proxy only; not a real engine.",
+ "parameters": {
+  "nominal_power_kw": {
+   "value": 60,
+   "unit": "kW"
+  }
+ },
+ "geometry": {
+  "bbox_mm": [
+   600,
+   450,
+   500
+  ],
+  "volume_mm3": null
+ },
+ "asset": {
+  "preview_glb": "assets/previews/engine-block-proxy.glb"
+ },
+ "interfaces": [],
+ "connections": {
+  "accepts": [],
+  "mates_with": [
+   "marine-gearbox-proxy"
+  ],
+  "joint": "conceptual"
+ },
+ "governing": {
+  "principles": [
+   "PR-ASM-01",
+   "PR-MAT-01"
+  ]
+ },
+ "checks": [
+  "conceptual proxy only"
+ ],
+ "provenance": {
+  "source": "authored parametric conceptual proxy (no real part)",
+  "license": "CC0-1.0"
+ }
+}

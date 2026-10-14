@@ -1,0 +1,45 @@
+{
+ "id": "coupling-100mm",
+ "type": "component",
+ "category": "drives",
+ "label": "Flexible coupling 100",
+ "summary": "Conceptual shaft coupling.",
+ "parameters": {
+  "bore_mm": {
+   "value": 50
+  }
+ },
+ "geometry": {
+  "bbox_mm": [
+   120,
+   120,
+   90
+  ],
+  "volume_mm3": null
+ },
+ "asset": {
+  "preview_glb": "assets/previews/coupling-100mm.glb"
+ },
+ "interfaces": [],
+ "connections": {
+  "accepts": [
+   "marine-gearbox-proxy",
+   "propeller-shaft-proxy"
+  ],
+  "mates_with": [
+   "marine-gearbox-proxy",
+   "propeller-shaft-proxy"
+  ],
+  "joint": "conceptual"
+ },
+ "governing": {
+  "principles": [
+   "PR-ASM-01"
+  ]
+ },
+ "checks": [],
+ "provenance": {
+  "source": "authored parametric conceptual proxy (no real part)",
+  "license": "CC0-1.0"
+ }
+}

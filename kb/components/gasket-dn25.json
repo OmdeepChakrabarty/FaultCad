@@ -1,0 +1,52 @@
+{
+ "id": "gasket-dn25",
+ "type": "component",
+ "category": "piping",
+ "label": "Gasket DN25",
+ "summary": "Compressible flange gasket for DN25 flanged joint. Demo part; torque values must come from a verified table.",
+ "parameters": {
+  "DN": 25,
+  "gasket_type": "flat (demo)"
+ },
+ "geometry": {
+  "bbox_mm": [
+   72,
+   72,
+   3
+  ],
+  "volume_mm3": null
+ },
+ "asset": {
+  "step": "assets/cad/gasket-dn25.step",
+  "preview_glb": "assets/previews/gasket-dn25.glb"
+ },
+ "interfaces": [
+  {
+   "kind": "flange_face",
+   "spec": {
+    "DN": 25,
+    "for": "pipe-flange-dn25/valve-body-dn25"
+   }
+  }
+ ],
+ "connections": {
+  "accepts": [],
+  "mates_with": [
+   "pipe-flange-dn25",
+   "valve-body-dn25"
+  ],
+  "joint": "bolted-flange"
+ },
+ "governing": {
+  "principles": [
+   "PR-FST-01"
+  ]
+ },
+ "checks": [
+  "torque sequence and pressure rating are human-verified"
+ ],
+ "provenance": {
+  "source": "authored conceptual proxy for this KB",
+  "license": "CC0-1.0"
+ }
+}

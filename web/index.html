@@ -29,7 +29,7 @@
   .field label { display:block; color:var(--dim); font-size:12px; margin-bottom:4px; }
   .field input[type=range] { width:100%; }
   .field .val { color:var(--acc); font-size:12px; }
-  .btn { background:#1b2troubleshoot; background:#1b2740; border:1px solid var(--line); color:var(--txt); border-radius:6px; padding:7px 12px; cursor:pointer; font-size:13px; }
+  .btn { background:#1b2740; border:1px solid var(--line); color:var(--txt); border-radius:6px; padding:7px 12px; cursor:pointer; font-size:13px; }
   .btn:hover { border-color:var(--acc); }
   .btn.warn { border-color:var(--warn); color:var(--warn); }
   #prompt { width:100%; background:#0e1522; color:var(--txt); border:1px solid var(--line); border-radius:6px; padding:8px; font:13px/1.4 inherit; resize:vertical; min-height:64px; }
@@ -70,8 +70,8 @@
 
 <script type="importmap">
 { "imports": {
-  "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
-  "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+  "three": "/web/vendor/three/build/three.module.js",
+  "three/addons/": "/web/vendor/three/examples/jsm/"
 }}
 </script>
 <script type="module">
@@ -112,6 +112,7 @@ function clearGroup() {
   if (currentGroup) { scene.remove(currentGroup); currentGroup = null; }
 }
 
+function esc(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;'); }
 function assetURL(p) {
   // KB stores repo-relative paths like "assets/diagrams/PR-..svg" or "kb/assets/..."
   if (!p) return p;
@@ -163,7 +164,7 @@ async function listKB() {
   for (const item of data.entries) {
     const div = document.createElement('div');
     div.className = 'item';
-    div.innerHTML = `<div>${item.label}</div><div class="kind">${item.kind} - ${item.id}</div>`;
+    div.innerHTML = `<div>${esc(item.label)}</div><div class="kind">${esc(item.kind)} - ${esc(item.id)}</div>`;
     div.onclick = () => { document.querySelectorAll('.item').forEach(e=>e.classList.remove('active')); div.classList.add('active'); select(item); };
     list.appendChild(div);
   }
@@ -172,8 +173,8 @@ async function listKB() {
 async function select(item) {
   const full = await API('entry?id=' + encodeURIComponent(item.id));
   const ins = document.getElementById('inspector');
-  ins.innerHTML = `<h3 style="margin:4px 0 2px;color:var(--acc)">${full.entry.label || full.entry.title || full.entry.id}</h3>
-    <p style="color:var(--dim);font-size:12px">${full.entry.summary || full.entry.simple || ''}</p>`;
+  ins.innerHTML = `<h3 style="margin:4px 0 2px;color:var(--acc)">${esc(full.entry.label || full.entry.title || full.entry.id)}</h3>
+    <p style="color:var(--dim);font-size:12px">${esc(full.entry.summary || full.entry.simple || '')}</p>`;
   if (full.entry.type === 'component' && full.preview) {
     showGLB(full.preview);
     // parameter sliders for agent-side recomputation
@@ -229,10 +230,10 @@ async function runPrompt() {
   reply.innerHTML = '<span class="tag">thinking...</span>';
   const res = await API('agent', {prompt: q});
   renderReply(res);
-  if (res.proposal) {
-    // refresh the affected assembly view
-    const ev = await API('entry?id=' + res.proposal.assembly);
-    select({id: res.proposal.assembly, label:'', kind:'assembly'});
+  if (res.assembly) {
+    // refresh the affected assembly view from validated state
+    const ev = await API('entry?id=' + encodeURIComponent(res.assembly));
+    select({id: res.assembly, label: ev.entry?.label || res.assembly, kind: 'assembly'});
   }
 }
 

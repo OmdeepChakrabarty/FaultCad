@@ -208,3 +208,18 @@ was verified).
    retrieval, and the stdlib backend are CPU work; FEM on GPU is future work
    (rocALUTION/hipSPARSE exist for sparse solves; CalculiX's only GPU path is
    CUDA via PaStiX).
+
+## Updated MVP capabilities (implemented)
+
+- Automatic CAD bootstrap/cache in `tools/cadlib.py` (seed + pinned public source, sha256 cache, rejects log).
+- Conceptual yacht engine-bay assembly and components: `kb/assemblies/ASM-ENGINE-BAY-01.json`.
+- Deterministic sim: `tools/sim.py` (four-bar kinematics, thermal scenarios).
+- Copilot sessions/interviews/images/scale reference: `tools/copilot.py`.
+- Extended API in `tools/serve.py`: `/api/system`, `/api/assembly`, `/api/configure`, `/api/sim`, `/api/upload`, `/api/interview`; local vendored Three.js r160.
+- Tests: `python3 -m unittest discover -s tests` (23 passing at last run).
+- Offline status exposed by `/api/system`.
+
+Run tests:
+```bash
+python3 -m unittest discover -s tests
+```

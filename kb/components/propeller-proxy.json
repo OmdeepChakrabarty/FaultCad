@@ -1,0 +1,43 @@
+{
+ "id": "propeller-proxy",
+ "type": "component",
+ "category": "drives",
+ "label": "Conceptual propeller (proxy)",
+ "summary": "Educational proxy propeller.",
+ "parameters": {
+  "diameter_mm": {
+   "value": 420
+  }
+ },
+ "geometry": {
+  "bbox_mm": [
+   420,
+   420,
+   120
+  ],
+  "volume_mm3": null
+ },
+ "asset": {
+  "preview_glb": "assets/previews/propeller-proxy.glb"
+ },
+ "interfaces": [],
+ "connections": {
+  "accepts": [
+   "propeller-shaft-proxy"
+  ],
+  "mates_with": [
+   "propeller-shaft-proxy"
+  ],
+  "joint": "conceptual"
+ },
+ "governing": {
+  "principles": [
+   "PR-GTR-01"
+  ]
+ },
+ "checks": [],
+ "provenance": {
+  "source": "authored parametric conceptual proxy (no real part)",
+  "license": "CC0-1.0"
+ }
+}

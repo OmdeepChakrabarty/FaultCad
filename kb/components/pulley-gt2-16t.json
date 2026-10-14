@@ -26,8 +26,7 @@
    "shaft-6mm"
   ],
   "mates_with": [
-   "pulley-gt2-16t",
-   "belt-gt2"
+   "pulley-gt2-16t"
   ],
   "joint": "rigid-to-shaft + belt-coupling"
  },

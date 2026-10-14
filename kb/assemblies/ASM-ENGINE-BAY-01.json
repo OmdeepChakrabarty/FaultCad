@@ -1,0 +1,253 @@
+{
+ "id": "ASM-ENGINE-BAY-01",
+ "type": "assembly",
+ "label": "Yacht engine installation (conceptual)",
+ "category": "marine",
+ "summary": "Conceptual engine-to-propeller shaft installation for an engine-bay design example. All parts are conceptual for engineering discussion only, not manufacturer components.",
+ "parameters": {
+  "ambient_water_temp_c": {
+   "value": 25,
+   "unit": "degC",
+   "note": "assumption"
+  },
+  "required_power_kw": {
+   "value": 60,
+   "unit": "kW"
+  },
+  "budget_band": {
+   "value": "affordable"
+  },
+  "cooling_mode": {
+   "value": "sea water"
+  },
+  "shaft_angle_deg": {
+   "value": 8,
+   "unit": "deg"
+  }
+ },
+ "graph": {
+  "parts": [
+   {
+    "part": "engine-block-proxy",
+    "quantity": 1,
+    "role": "conceptual"
+   },
+   {
+    "part": "marine-gearbox-proxy",
+    "quantity": 1,
+    "role": "conceptual"
+   },
+   {
+    "part": "coupling-100mm",
+    "quantity": 1,
+    "role": "conceptual"
+   },
+   {
+    "part": "propeller-shaft-proxy",
+    "quantity": 1,
+    "role": "conceptual"
+   },
+   {
+    "part": "thrust-bearing-100mm",
+    "quantity": 1,
+    "role": "conceptual"
+   },
+   {
+    "part": "silent-mount-400",
+    "quantity": 1,
+    "role": "conceptual"
+   },
+   {
+    "part": "sea-water-strainer-50mm",
+    "quantity": 1,
+    "role": "conceptual"
+   },
+   {
+    "part": "exhaust-riser-dn50",
+    "quantity": 1,
+    "role": "conceptual"
+   },
+   {
+    "part": "propeller-proxy",
+    "quantity": 1,
+    "role": "conceptual"
+   }
+  ],
+  "edges": [
+   {
+    "from": "engine-block-proxy",
+    "rel": "drives",
+    "to": "marine-gearbox-proxy",
+    "interface": "conceptual"
+   },
+   {
+    "from": "marine-gearbox-proxy",
+    "rel": "coupled to",
+    "to": "propeller-shaft-proxy",
+    "interface": "conceptual"
+   },
+   {
+    "from": "propeller-shaft-proxy",
+    "rel": "supported by",
+    "to": "thrust-bearing-100mm",
+    "interface": "conceptual"
+   },
+   {
+    "from": "propeller-shaft-proxy",
+    "rel": "ends at",
+    "to": "propeller-proxy",
+    "interface": "conceptual"
+   },
+   {
+    "from": "sea-water-strainer-50mm",
+    "rel": "feeds",
+    "to": "engine-block-proxy",
+    "interface": "conceptual"
+   },
+   {
+    "from": "exhaust-riser-dn50",
+    "rel": "vents",
+    "to": "engine-block-proxy",
+    "interface": "conceptual"
+   }
+  ],
+  "install_order": [
+   "silent-mount-400",
+   "engine-block-proxy",
+   "marine-gearbox-proxy",
+   "coupling-100mm",
+   "propeller-shaft-proxy",
+   "thrust-bearing-100mm",
+   "propeller-proxy",
+   "sea-water-strainer-50mm",
+   "exhaust-riser-dn50"
+  ],
+  "disassembly_blockers": [
+   "alignment must be restored on reassembly"
+  ]
+ },
+ "checks": [
+  {
+   "id": "CHK-COOLING",
+   "rule": "coolant flow and heat rejection known",
+   "status": "requires-real-solver-or-datasheet"
+  },
+  {
+   "id": "CHK-ALIGNMENT",
+   "rule": "shaft angle within stated limit",
+   "status": "agent-verifiable"
+  },
+  {
+   "id": "CHK-CLEARANCE",
+   "rule": "no collisions in stated envelope",
+   "status": "unverified-proposal"
+  },
+  {
+   "id": "CHK-VIBRATION",
+   "rule": "mount points resist expected loads",
+   "status": "requires-real-solver-or-datasheet"
+  }
+ ],
+ "view": {
+  "layered_diagram": "engine at forward end, shaft runs to transom; components placed conceptually along x-axis",
+  "animation": "rotate propeller shaft at reduction ratio"
+ },
+ "repair_scenarios": [],
+ "provenance": {
+  "source": "authored conceptual proxy assembly",
+  "license": "CC0-1.0 (metadata); component proxies authored parametric concept, CC0-1.0"
+ },
+ "placements": {
+  "engine-block-proxy": {
+   "pos": [
+    0,
+    0,
+    0
+   ]
+  },
+  "marine-gearbox-proxy": {
+   "pos": [
+    650,
+    0,
+    0
+   ]
+  },
+  "coupling-100mm": {
+   "pos": [
+    900,
+    0,
+    0
+   ]
+  },
+  "propeller-shaft-proxy": {
+   "pos": [
+    1500,
+    0,
+    -80
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ]
+  },
+  "thrust-bearing-100mm": {
+   "pos": [
+    1200,
+    0,
+    -60
+   ]
+  },
+  "propeller-proxy": {
+   "pos": [
+    2400,
+    0,
+    -90
+   ]
+  },
+  "silent-mount-400": [
+   {
+    "pos": [
+     -100,
+     120,
+     0
+    ]
+   },
+   {
+    "pos": [
+     -100,
+     -120,
+     0
+    ]
+   },
+   {
+    "pos": [
+     700,
+     120,
+     0
+    ]
+   },
+   {
+    "pos": [
+     700,
+     -120,
+     0
+    ]
+   }
+  ],
+  "sea-water-strainer-50mm": {
+   "pos": [
+    80,
+    200,
+    0
+   ]
+  },
+  "exhaust-riser-dn50": {
+   "pos": [
+    300,
+    0,
+    250
+   ]
+  }
+ }
+}
