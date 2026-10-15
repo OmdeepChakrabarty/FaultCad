@@ -56,5 +56,9 @@
   "source": "authored for this KB (build123d)",
   "license": "CC0-1.0",
   "note": "not a standard-traceable flange"
- }
+ },
+ "subparts": [
+  "flange_ring",
+  "weld_neck"
+ ]
 }

@@ -57,5 +57,9 @@
  "provenance": {
   "source": "authored for this KB (build123d)",
   "license": "CC0-1.0"
- }
+ },
+ "subparts": [
+  "shaft_body",
+  "end_chamfer_ring"
+ ]
 }

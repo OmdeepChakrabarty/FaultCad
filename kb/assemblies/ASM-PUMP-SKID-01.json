@@ -1,0 +1,187 @@
+{
+ "id": "ASM-PUMP-SKID-01",
+ "type": "assembly",
+ "label": "Sea-water pump skid (pump + strainer + valve)",
+ "category": "fluid_systems",
+ "summary": "Raw-water cooling skid: centrifugal pump, sea-water strainer, isolating valve, flanged connections. Interview sizes the pump power and strainer; rules swap the strainer when flow demands exceed 50 mm.",
+ "parameters": {
+  "required_power_kw": {
+   "value": 5.5,
+   "unit": "kW"
+  },
+  "flow_rate_lpm": {
+   "value": 400,
+   "unit": "L/min"
+  },
+  "max_temp_c": {
+   "value": 45.0,
+   "unit": "degC"
+  }
+ },
+ "graph": {
+  "parts": [
+   {
+    "part": "centrifugal-pump-proxy",
+    "quantity": 1,
+    "role": "pump"
+   },
+   {
+    "part": "sea-water-strainer-50mm",
+    "quantity": 1,
+    "role": "filtration"
+   },
+   {
+    "part": "valve-body-dn25",
+    "quantity": 1,
+    "role": "isolation"
+   },
+   {
+    "part": "pipe-flange-dn25",
+    "quantity": 2,
+    "role": "connection"
+   },
+   {
+    "part": "coupling-100mm",
+    "quantity": 1,
+    "role": "drive coupling"
+   }
+  ],
+  "edges": [
+   {
+    "from": "sea-water-strainer-50mm",
+    "rel": "feeds",
+    "to": "centrifugal-pump-proxy",
+    "interface": "suction-flange"
+   },
+   {
+    "from": "centrifugal-pump-proxy",
+    "rel": "discharges through",
+    "to": "valve-body-dn25",
+    "interface": "discharge-flange"
+   },
+   {
+    "from": "valve-body-dn25",
+    "rel": "bolted via",
+    "to": "pipe-flange-dn25",
+    "interface": "dn25-flange"
+   },
+   {
+    "from": "coupling-100mm",
+    "rel": "drives",
+    "to": "centrifugal-pump-proxy",
+    "interface": "shaft-coupling"
+   }
+  ],
+  "install_order": [
+   "centrifugal-pump-proxy",
+   "coupling-100mm",
+   "sea-water-strainer-50mm",
+   "pipe-flange-dn25",
+   "valve-body-dn25"
+  ],
+  "disassembly_blockers": [
+   "strainer bowl O-ring must be replaced every opening",
+   "flange bolts torque per human-verified table"
+  ]
+ },
+ "checks": [
+  {
+   "id": "CHK-STRAINER-CAPACITY",
+   "rule": "strainer bore vs flow demand",
+   "status": "agent-verifiable"
+  },
+  {
+   "id": "CHK-PUMP-NPSH",
+   "rule": "NPSH margin at operating temp",
+   "status": "requires-real-solver-or-datasheet"
+  },
+  {
+   "id": "CHK-FLUID-TEMP",
+   "rule": "seal material vs fluid temperature",
+   "status": "agent-verifiable"
+  }
+ ],
+ "view": {
+  "layered_diagram": "layer side view: pump centre, strainer upstream, valve downstream"
+ },
+ "provenance": {
+  "source": "authored; components as listed",
+  "license": "CC0-1.0 (KB metadata)"
+ },
+ "placements": {
+  "coupling-100mm": {
+   "pos": [
+    -140,
+    40,
+    0
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ]
+  },
+  "centrifugal-pump-proxy": {
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ]
+  },
+  "sea-water-strainer-50mm": {
+   "pos": [
+    0,
+    60,
+    -140
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ]
+  },
+  "pipe-flange-dn25": [
+   {
+    "pos": [
+     60,
+     0,
+     140
+    ],
+    "rot": [
+     0,
+     0,
+     0
+    ]
+   },
+   {
+    "pos": [
+     140,
+     0,
+     140
+    ],
+    "rot": [
+     0,
+     0,
+     0
+    ]
+   }
+  ],
+  "valve-body-dn25": {
+   "pos": [
+    0,
+    0,
+    140
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ]
+  }
+ }
+}

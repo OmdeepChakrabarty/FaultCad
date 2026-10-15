@@ -1,0 +1,58 @@
+{
+ "id": "radiator-fan-proxy",
+ "type": "component",
+ "category": "thermal",
+ "label": "Radiator + axial fan (proxy, multi-part)",
+ "summary": "Parametric cooling module: upper/lower tanks, fin core matrix, coolant tubes, shroud frame, fan hub and blades. Educational multi-node model.",
+ "subparts": [
+  "upper_tank",
+  "lower_tank",
+  "fin_core_matrix",
+  "coolant_tubes",
+  "shroud_frame",
+  "axial_fan_hub",
+  "fan_blades"
+ ],
+ "parameters": {
+  "core_w_mm": {
+   "value": 400
+  },
+  "airflow_m3_h": {
+   "value": null,
+   "note": "datasheet"
+  }
+ },
+ "geometry": {
+  "bbox_mm": [
+   430,
+   330,
+   100
+  ],
+  "volume_mm3": null
+ },
+ "asset": {
+  "preview_glb": "assets/previews/radiator-fan-proxy.glb"
+ },
+ "interfaces": [],
+ "connections": {
+  "accepts": [],
+  "mates_with": [
+   "closed-loop-heat-exchanger",
+   "mounting-bracket-proxy"
+  ],
+  "joint": "conceptual"
+ },
+ "governing": {
+  "principles": [
+   "PR-ASM-01",
+   "PR-MAT-01"
+  ]
+ },
+ "checks": [
+  "conceptual proxy only"
+ ],
+ "provenance": {
+  "source": "authored parametric conceptual proxy (no real part)",
+  "license": "CC0-1.0"
+ }
+}

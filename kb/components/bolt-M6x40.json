@@ -46,5 +46,9 @@
  "provenance": {
   "source": "authored conceptual proxy for this KB",
   "license": "CC0-1.0"
- }
+ },
+ "subparts": [
+  "bolt_head",
+  "bolt_shank"
+ ]
 }

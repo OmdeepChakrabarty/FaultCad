@@ -37,5 +37,11 @@
  "provenance": {
   "source": "authored parametric conceptual proxy (no real part)",
   "license": "CC0-1.0"
- }
+ },
+ "subparts": [
+  "silent_block_base",
+  "elastomer_core",
+  "stud_mount",
+  "washer_nut"
+ ]
 }

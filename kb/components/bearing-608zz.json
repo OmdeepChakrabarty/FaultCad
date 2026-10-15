@@ -62,5 +62,11 @@
   "license": "CC-BY-3.0",
   "url": "https://github.com/FreeCAD/FreeCAD-library",
   "note": "geometry reused as-is; metadata authored"
- }
+ },
+ "subparts": [
+  "outer_race",
+  "inner_race",
+  "ball_cage",
+  "rolling_elements"
+ ]
 }

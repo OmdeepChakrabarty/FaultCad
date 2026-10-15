@@ -37,5 +37,11 @@
  "provenance": {
   "source": "authored parametric conceptual proxy (no real part)",
   "license": "CC0-1.0"
- }
+ },
+ "subparts": [
+  "riser_pipe",
+  "water_jacket",
+  "flange_bottom",
+  "flange_top"
+ ]
 }

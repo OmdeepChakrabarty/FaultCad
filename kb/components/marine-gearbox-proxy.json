@@ -41,5 +41,15 @@
  "provenance": {
   "source": "authored parametric conceptual proxy (no real part)",
   "license": "CC0-1.0"
- }
+ },
+ "subparts": [
+  "casing_lower",
+  "casing_upper",
+  "input_shaft",
+  "output_shaft",
+  "pinion_gear",
+  "bull_gear",
+  "bearing_in",
+  "bearing_out"
+ ]
 }

@@ -41,5 +41,10 @@
  "provenance": {
   "source": "authored for this KB (build123d)",
   "license": "CC0-1.0"
- }
+ },
+ "subparts": [
+  "spring_coil",
+  "seat_washer_lower",
+  "seat_washer_upper"
+ ]
 }

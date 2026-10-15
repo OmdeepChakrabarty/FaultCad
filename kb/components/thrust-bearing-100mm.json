@@ -40,5 +40,11 @@
  "provenance": {
   "source": "authored parametric conceptual proxy (no real part)",
   "license": "CC0-1.0"
- }
+ },
+ "subparts": [
+  "base_plate",
+  "housing_body",
+  "bearing_insert",
+  "grease_nipple"
+ ]
 }

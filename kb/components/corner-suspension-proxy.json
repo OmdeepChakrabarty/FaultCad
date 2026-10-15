@@ -1,0 +1,57 @@
+{
+ "id": "corner-suspension-proxy",
+ "type": "component",
+ "category": "vehicle_systems",
+ "label": "Corner suspension + brake (proxy, multi-part)",
+ "summary": "Parametric vehicle corner: wheel rim, tire, brake disc, caliper, pads, knuckle, wishbones, coilover, damper, tie rod. Educational multi-node model.",
+ "subparts": [
+  "wheel_rim",
+  "tire_tread",
+  "brake_disc_rotor",
+  "caliper_body",
+  "brake_pads",
+  "knuckle_upright",
+  "upper_wishbone",
+  "lower_wishbone",
+  "coilover_spring",
+  "shock_damper",
+  "tie_rod_link"
+ ],
+ "parameters": {
+  "wheel_r_mm": {
+   "value": 220
+  }
+ },
+ "geometry": {
+  "bbox_mm": [
+   520,
+   520,
+   520
+  ],
+  "volume_mm3": null
+ },
+ "asset": {
+  "preview_glb": "assets/previews/corner-suspension-proxy.glb"
+ },
+ "interfaces": [],
+ "connections": {
+  "accepts": [],
+  "mates_with": [
+   "mounting-bracket-proxy"
+  ],
+  "joint": "conceptual"
+ },
+ "governing": {
+  "principles": [
+   "PR-ASM-01",
+   "PR-MAT-01"
+  ]
+ },
+ "checks": [
+  "conceptual proxy only"
+ ],
+ "provenance": {
+  "source": "authored parametric conceptual proxy (no real part)",
+  "license": "CC0-1.0"
+ }
+}

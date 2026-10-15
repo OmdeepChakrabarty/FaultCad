@@ -65,5 +65,10 @@
   "license": "CC-BY-3.0",
   "url": "https://github.com/FreeCAD/FreeCAD-library",
   "note": "geometry reused; PD check flagged"
- }
+ },
+ "subparts": [
+  "pulley_teeth_ring",
+  "pulley_flanges",
+  "pulley_hub"
+ ]
 }

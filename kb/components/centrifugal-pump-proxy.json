@@ -1,0 +1,59 @@
+{
+ "id": "centrifugal-pump-proxy",
+ "type": "component",
+ "category": "fluid_systems",
+ "label": "Centrifugal pump (proxy, multi-part)",
+ "summary": "Parametric end-suction pump: volute casing, impeller with vanes, suction/discharge flanges, shaft seal, bearing housing. Educational multi-node model.",
+ "subparts": [
+  "volute_casing",
+  "suction_flange",
+  "discharge_flange",
+  "shaft_seal",
+  "bearing_housing",
+  "impeller",
+  "impeller_vanes"
+ ],
+ "parameters": {
+  "rated_power_kw": {
+   "value": 7.5,
+   "unit": "kW"
+  },
+  "impeller_r_mm": {
+   "value": 70
+  }
+ },
+ "geometry": {
+  "bbox_mm": [
+   220,
+   240,
+   220
+  ],
+  "volume_mm3": null
+ },
+ "asset": {
+  "preview_glb": "assets/previews/centrifugal-pump-proxy.glb"
+ },
+ "interfaces": [],
+ "connections": {
+  "accepts": [],
+  "mates_with": [
+   "coupling-100mm",
+   "sea-water-strainer-50mm",
+   "valve-body-dn25"
+  ],
+  "joint": "conceptual"
+ },
+ "governing": {
+  "principles": [
+   "PR-ASM-01",
+   "PR-MAT-01"
+  ]
+ },
+ "checks": [
+  "conceptual proxy only"
+ ],
+ "provenance": {
+  "source": "authored parametric conceptual proxy (no real part)",
+  "license": "CC0-1.0"
+ }
+}

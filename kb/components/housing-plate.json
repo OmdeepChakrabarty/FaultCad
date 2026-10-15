@@ -44,5 +44,9 @@
  "provenance": {
   "source": "authored for this KB (build123d)",
   "license": "CC0-1.0"
- }
+ },
+ "subparts": [
+  "plate_body",
+  "edge_fillet_strip"
+ ]
 }

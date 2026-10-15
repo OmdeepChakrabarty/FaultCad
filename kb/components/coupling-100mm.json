@@ -41,5 +41,11 @@
  "provenance": {
   "source": "authored parametric conceptual proxy (no real part)",
   "license": "CC0-1.0"
- }
+ },
+ "subparts": [
+  "hub_drive",
+  "hub_driven",
+  "elastomer_spider",
+  "clamp_bolts"
+ ]
 }

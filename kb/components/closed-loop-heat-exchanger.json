@@ -11,7 +11,11 @@
   }
  },
  "geometry": {
-  "bbox_mm": [320, 220, 180],
+  "bbox_mm": [
+   320,
+   220,
+   180
+  ],
   "volume_mm3": null
  },
  "asset": {
@@ -20,11 +24,15 @@
  "interfaces": [],
  "connections": {
   "accepts": [],
-  "mates_with": ["engine-block-proxy"],
+  "mates_with": [
+   "engine-block-proxy"
+  ],
   "joint": "conceptual"
  },
  "governing": {
-  "principles": ["PR-THM-01"]
+  "principles": [
+   "PR-THM-01"
+  ]
  },
  "checks": [
   "conceptual proxy only",
@@ -33,5 +41,14 @@
  "provenance": {
   "source": "authored parametric conceptual proxy (no real part)",
   "license": "CC0-1.0"
- }
+ },
+ "subparts": [
+  "outer_shell",
+  "front_header",
+  "rear_header",
+  "inlet_nozzle",
+  "outlet_nozzle",
+  "tube_bundle",
+  "baffle_plates"
+ ]
 }

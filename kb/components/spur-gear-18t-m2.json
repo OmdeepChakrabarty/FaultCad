@@ -68,5 +68,8 @@
   "source": "authored for this KB (build123d)",
   "license": "CC0-1.0",
   "note": "tooth profile simplified, not involute"
- }
+ },
+ "subparts": [
+  "gear_body"
+ ]
 }

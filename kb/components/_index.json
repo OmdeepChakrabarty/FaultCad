@@ -1,6 +1,6 @@
 {
  "schema": "0.1",
- "count": 27,
+ "count": 34,
  "components": [
   {
    "id": "spur-gear-18t-m2",
@@ -136,6 +136,41 @@
    "id": "closed-loop-heat-exchanger",
    "label": "Closed-loop heat exchanger (conceptual)",
    "category": "cooling"
+  },
+  {
+   "id": "battery-inverter-proxy",
+   "label": "Battery inverter (proxy, multi-part)",
+   "category": "electrical"
+  },
+  {
+   "id": "belt-drive-proxy",
+   "label": "Belt drive (proxy, multi-part)",
+   "category": "power_transmission"
+  },
+  {
+   "id": "centrifugal-pump-proxy",
+   "label": "Centrifugal pump (proxy, multi-part)",
+   "category": "fluid_systems"
+  },
+  {
+   "id": "corner-suspension-proxy",
+   "label": "Corner suspension + brake (proxy, multi-part)",
+   "category": "vehicle_systems"
+  },
+  {
+   "id": "electric-motor-proxy",
+   "label": "Electric motor (proxy, multi-part)",
+   "category": "power_generation"
+  },
+  {
+   "id": "mounting-bracket-proxy",
+   "label": "Mounting bracket (proxy, multi-part)",
+   "category": "structural"
+  },
+  {
+   "id": "radiator-fan-proxy",
+   "label": "Radiator + axial fan (proxy, multi-part)",
+   "category": "thermal"
   }
  ]
 }

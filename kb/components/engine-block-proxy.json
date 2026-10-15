@@ -41,5 +41,20 @@
  "provenance": {
   "source": "authored parametric conceptual proxy (no real part)",
   "license": "CC0-1.0"
- }
+ },
+ "subparts": [
+  "cylinder_block",
+  "cylinder_head",
+  "crankshaft",
+  "flywheel",
+  "oil_pan",
+  "piston_01",
+  "connecting_rod_01",
+  "piston_02",
+  "connecting_rod_02",
+  "piston_03",
+  "connecting_rod_03",
+  "piston_04",
+  "connecting_rod_04"
+ ]
 }

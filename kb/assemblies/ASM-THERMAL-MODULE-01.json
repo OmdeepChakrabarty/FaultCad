@@ -1,0 +1,124 @@
+{
+ "id": "ASM-THERMAL-MODULE-01",
+ "type": "assembly",
+ "label": "Thermal module (radiator + heat exchanger)",
+ "category": "thermal",
+ "summary": "Closed-loop heat rejection module: radiator with axial fan plus secondary heat exchanger, bracket mounted. Interview sizes rejection duty; rules stage the fan and core per power and ambient.",
+ "parameters": {
+  "required_power_kw": {
+   "value": 60.0,
+   "unit": "kW",
+   "note": "heat rejection duty"
+  },
+  "cooling_mode": {
+   "value": "closed loop"
+  },
+  "max_temp_c": {
+   "value": 95.0,
+   "unit": "degC"
+  },
+  "ambient_water_temp_c": {
+   "value": 25.0,
+   "unit": "degC"
+  }
+ },
+ "graph": {
+  "parts": [
+   {
+    "part": "radiator-fan-proxy",
+    "quantity": 1,
+    "role": "air-side rejection"
+   },
+   {
+    "part": "closed-loop-heat-exchanger",
+    "quantity": 1,
+    "role": "liquid-side rejection"
+   },
+   {
+    "part": "mounting-bracket-proxy",
+    "quantity": 1,
+    "role": "ground"
+   }
+  ],
+  "edges": [
+   {
+    "from": "radiator-fan-proxy",
+    "rel": "coolant loop with",
+    "to": "closed-loop-heat-exchanger",
+    "interface": "hose-dn32"
+   },
+   {
+    "from": "radiator-fan-proxy",
+    "rel": "bolted to",
+    "to": "mounting-bracket-proxy",
+    "interface": "m8"
+   }
+  ],
+  "install_order": [
+   "mounting-bracket-proxy",
+   "closed-loop-heat-exchanger",
+   "radiator-fan-proxy"
+  ],
+  "disassembly_blockers": [
+   "coolant drain required",
+   "hose clamps single-use"
+  ]
+ },
+ "checks": [
+  {
+   "id": "CHK-REJECTION-CAPACITY",
+   "rule": "kW rejection vs core datasheet",
+   "status": "requires-real-solver-or-datasheet"
+  },
+  {
+   "id": "CHK-FAN-STAGING",
+   "rule": "fan staging vs ambient and duty",
+   "status": "agent-verifiable"
+  }
+ ],
+ "view": {
+  "layered_diagram": "layer side view: bracket, exchanger, radiator + fan"
+ },
+ "provenance": {
+  "source": "authored; components as listed",
+  "license": "CC0-1.0 (KB metadata)"
+ },
+ "placements": {
+  "mounting-bracket-proxy": {
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ]
+  },
+  "closed-loop-heat-exchanger": {
+   "pos": [
+    -150,
+    80,
+    0
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ]
+  },
+  "radiator-fan-proxy": {
+   "pos": [
+    80,
+    80,
+    0
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ]
+  }
+ }
+}

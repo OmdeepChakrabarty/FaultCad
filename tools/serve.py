@@ -159,6 +159,15 @@ def _assembly_with_preview(eid):
             if os.path.isfile(os.path.join(KB, rel)):
                 preview = "/kb-assets/" + rel
                 break
+    if preview is None and e.get("type") == "component":
+        # on-demand: fetch from the keyless CDN cache or generate the
+        # multi-node procedural preview, then serve it from the cache dir.
+        try:
+            cadlib.resolve_or_fetch_glb(eid)
+            if os.path.isfile(os.path.join(cadlib.GLB_CACHE, eid + ".glb")):
+                preview = "/kb-assets/previews/" + eid + ".glb"
+        except Exception:
+            preview = None
     return {"entry": e, "preview": preview}
 
 
@@ -256,6 +265,19 @@ class Handler(BaseHTTPRequestHandler):
             rel = u.path[len("/kb-assets/"):]
             target = self._path_safe(rel)
             if not target or not os.path.isfile(target):
+                # component previews may live in (or be generated into) the
+                # gitignored cache: var/cache/previews/<name>.glb
+                m = re.fullmatch(r"previews/([A-Za-z0-9._-]+\.glb)", rel)
+                if m:
+                    name = m.group(1)
+                    cached = os.path.join(cadlib.GLB_CACHE, name)
+                    if not os.path.isfile(cached):
+                        try:
+                            cadlib.resolve_or_fetch_glb(name[:-4])
+                        except Exception:
+                            pass
+                    if os.path.isfile(cached):
+                        return self._static(cached, "model/gltf-binary")
                 sc, b = error("NOT_FOUND", "not found", 404)
                 return self._send(sc, b)
             ctype = {"glb": "model/gltf-binary", "bin": "application/octet-stream",

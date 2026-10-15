@@ -51,5 +51,14 @@
  "provenance": {
   "source": "authored for this KB (build123d)",
   "license": "CC0-1.0"
- }
+ },
+ "subparts": [
+  "valve_body",
+  "seat_ring",
+  "flange_in",
+  "flange_out",
+  "bonnet",
+  "stem",
+  "handwheel"
+ ]
 }

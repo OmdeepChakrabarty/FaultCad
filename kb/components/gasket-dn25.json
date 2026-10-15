@@ -48,5 +48,9 @@
  "provenance": {
   "source": "authored conceptual proxy for this KB",
   "license": "CC0-1.0"
- }
+ },
+ "subparts": [
+  "gasket_ring",
+  "bolt_holes"
+ ]
 }

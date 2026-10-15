@@ -1,0 +1,166 @@
+{
+ "id": "ASM-MOTOR-DRIVE-01",
+ "type": "assembly",
+ "label": "Electric motor drive unit (motor + inverter)",
+ "category": "power_generation",
+ "summary": "Electric propulsion drive: TEFC motor, HV inverter pack, silent-block mounts on a fabricated bracket. Interview sizes the motor and cooling; rules refuse under-specified thermal envelopes.",
+ "parameters": {
+  "required_power_kw": {
+   "value": 30.0,
+   "unit": "kW"
+  },
+  "cooling_mode": {
+   "value": "air"
+  },
+  "max_temp_c": {
+   "value": 80.0,
+   "unit": "degC"
+  },
+  "envelope_limit_mm": {
+   "value": 400.0,
+   "unit": "mm"
+  }
+ },
+ "graph": {
+  "parts": [
+   {
+    "part": "electric-motor-proxy",
+    "quantity": 1,
+    "role": "prime mover"
+   },
+   {
+    "part": "battery-inverter-proxy",
+    "quantity": 1,
+    "role": "power electronics"
+   },
+   {
+    "part": "silent-mount-400",
+    "quantity": 1,
+    "role": "vibration isolation"
+   },
+   {
+    "part": "mounting-bracket-proxy",
+    "quantity": 1,
+    "role": "ground"
+   }
+  ],
+  "edges": [
+   {
+    "from": "battery-inverter-proxy",
+    "rel": "feeds",
+    "to": "electric-motor-proxy",
+    "interface": "hv-3phase"
+   },
+   {
+    "from": "electric-motor-proxy",
+    "rel": "mounted via",
+    "to": "silent-mount-400",
+    "interface": "foot-pad"
+   },
+   {
+    "from": "silent-mount-400",
+    "rel": "bolted to",
+    "to": "mounting-bracket-proxy",
+    "interface": "m10"
+   }
+  ],
+  "install_order": [
+   "mounting-bracket-proxy",
+   "silent-mount-400",
+   "electric-motor-proxy",
+   "battery-inverter-proxy"
+  ],
+  "disassembly_blockers": [
+   "HV connectors must be discharged before removal",
+   "motor foot bolts may be thread-locked"
+  ]
+ },
+ "checks": [
+  {
+   "id": "CHK-MOTOR-THERMAL",
+   "rule": "winding temperature vs insulation class",
+   "status": "requires-real-solver-or-datasheet"
+  },
+  {
+   "id": "CHK-COOLING-SIZING",
+   "rule": "cooling mode matches power band",
+   "status": "agent-verifiable"
+  },
+  {
+   "id": "CHK-ENVELOPE",
+   "rule": "motor frame within envelope limit",
+   "status": "agent-verifiable"
+  }
+ ],
+ "view": {
+  "layered_diagram": "layer side view: bracket z=0, mounts z=15, motor z=60, inverter beside motor"
+ },
+ "provenance": {
+  "source": "authored; components as listed",
+  "license": "CC0-1.0 (KB metadata)"
+ },
+ "placements": {
+  "mounting-bracket-proxy": {
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ]
+  },
+  "silent-mount-400": [
+   {
+    "pos": [
+     -60,
+     20,
+     0
+    ],
+    "rot": [
+     0,
+     0,
+     0
+    ]
+   },
+   {
+    "pos": [
+     60,
+     20,
+     0
+    ],
+    "rot": [
+     0,
+     0,
+     0
+    ]
+   }
+  ],
+  "electric-motor-proxy": {
+   "pos": [
+    0,
+    60,
+    0
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ]
+  },
+  "battery-inverter-proxy": {
+   "pos": [
+    0,
+    60,
+    180
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ]
+  }
+ }
+}

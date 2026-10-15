@@ -39,5 +39,11 @@
  "provenance": {
   "source": "authored parametric conceptual proxy (no real part)",
   "license": "CC0-1.0"
- }
+ },
+ "subparts": [
+  "propeller_hub",
+  "propeller_blade_01",
+  "propeller_blade_02",
+  "propeller_blade_03"
+ ]
 }

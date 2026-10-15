@@ -1,0 +1,51 @@
+{
+ "id": "mounting-bracket-proxy",
+ "type": "component",
+ "category": "structural",
+ "label": "Mounting bracket (proxy, multi-part)",
+ "summary": "Parametric fabricated bracket: base plate, gussets, isolator pad, hex bolts. Educational multi-node model.",
+ "subparts": [
+  "base_plate",
+  "gusset_left",
+  "gusset_right",
+  "isolator_pad",
+  "hex_bolts"
+ ],
+ "parameters": {
+  "plate_w_mm": {
+   "value": 200
+  }
+ },
+ "geometry": {
+  "bbox_mm": [
+   220,
+   100,
+   170
+  ],
+  "volume_mm3": null
+ },
+ "asset": {
+  "preview_glb": "assets/previews/mounting-bracket-proxy.glb"
+ },
+ "interfaces": [],
+ "connections": {
+  "accepts": [],
+  "mates_with": [
+   "silent-mount-400"
+  ],
+  "joint": "conceptual"
+ },
+ "governing": {
+  "principles": [
+   "PR-ASM-01",
+   "PR-MAT-01"
+  ]
+ },
+ "checks": [
+  "conceptual proxy only"
+ ],
+ "provenance": {
+  "source": "authored parametric conceptual proxy (no real part)",
+  "license": "CC0-1.0"
+ }
+}

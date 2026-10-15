@@ -40,5 +40,10 @@
  "provenance": {
   "source": "authored for this KB (build123d)",
   "license": "CC0-1.0"
- }
+ },
+ "subparts": [
+  "lever_body",
+  "boss_end",
+  "pivot_bore_ring"
+ ]
 }
