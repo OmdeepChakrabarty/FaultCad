@@ -114,6 +114,32 @@ def thermal_engine_bay(rated_power_kw, scenario, area_m2, mass_kg, cp_j_per_kgk,
     }
 
 
+def thermal_components(assembly_id, scenario, rated_power_kw, area_m2, mass_kg, cp_j_per_kgk, missing_data):
+    """Allocate the lumped model across parts by declared heat-share weights.
+
+    This is a *stated allocation heuristic*, not CFD. Parts with zero share sit
+    at ambient. Weights are exposed in the response so the assumption is visible.
+    """
+    shares = {
+        "ASM-ENGINE-BAY-01": {
+            "engine-block-proxy": 0.62, "marine-gearbox-proxy": 0.18,
+            "propeller-shaft-proxy": 0.12, "thrust-bearing-100mm": 0.08,
+        },
+        "ASM-GEARTRAIN-01": {
+            "spur-gear-18t-m2": 0.15, "spur-gear-30t-m2": 0.15,
+            "shaft-6mm": 0.20, "bearing-608zz": 0.50,
+        },
+    }
+    total = thermal_engine_bay(rated_power_kw, scenario, area_m2, mass_kg, cp_j_per_kgk, missing_data)
+    weights = shares.get(assembly_id, {})
+    out = {}
+    for part, share in weights.items():
+        t = total["assumptions"]["ambient_c"] + total["temperature_rise_c"] * share
+        out[part] = {"label": "estimate", "temperature_c": round(t, 2), "heat_share": share,
+                     "status": "critical" if t >= 100 else "warning" if t >= 85 else "acceptable"}
+    return out
+
+
 def kinematics_engine_bay(angle_deg, gear_ratio):
     if gear_ratio in (None, 0):
         return {"label": "verified-arithmetic", "propeller_rpm_factor": None}

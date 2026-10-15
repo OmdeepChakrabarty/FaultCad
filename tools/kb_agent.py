@@ -199,6 +199,13 @@ def validate_assembly(assembly_id, overrides=None):
                         "detail": "demo geometry is NOT standard-traceable; PN claim forbidden", "refs": ["PR-FST-01"]})
         results.append({"check": "CHK-TORQUE-SEQ", "pass": None, "label": "human-verified",
                         "detail": "torque values must come from a human-verified table", "refs": ["PR-FST-01"]})
+    elif assembly_id == "ASM-ENGINE-BAY-01":
+        from copilot import configure as _cfg
+        p = _cfg(assembly_id, {"required_power_kw": 90, "budget_band": "standard",
+                              "cooling_mode": "sea water", "shaft_angle_deg": 6})
+        for c in p["checks"]:
+            results.append({"check": c["rule"], "pass": c["pass"], "label": c["label"],
+                            "detail": c["detail"], "refs": ["PR-ASM-01", "PR-THM-01"]})
     else:
         results.append({"check": "UNKNOWN-ASSEMBLY", "pass": None, "label": "unverified-proposal",
                         "detail": "no checks registered", "refs": []})

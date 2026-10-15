@@ -15,7 +15,8 @@
    "unit": "kW"
   },
   "budget_band": {
-   "value": "affordable"
+   "value": "budget",
+   "note": "affordable band maps to budget enum"
   },
   "cooling_mode": {
    "value": "sea water"

@@ -47,17 +47,17 @@ def interview_slots(assembly_id):
     slots = {
         "ASM-ENGINE-BAY-01": [
             {"name": "required_power_kw", "unit": "kW", "type": "number",
-             "why": "CHK-COOLING depends on power and assist size", "range": [5, 500]},
+             "why": "CHK-COOLING depends on power and assist size", "range": [5, 500], "default": 60},
             {"name": "budget_band", "unit": "enum", "type": "enum",
              "options": ["budget", "standard", "premium"], "why": "scopes reuse vs. new purchase",
-             "range": None},
+             "range": None, "default": "budget"},
             {"name": "cooling_mode", "unit": "enum", "type": "enum",
              "options": ["sea water", "fresh water", "closed loop"], "why": "CHK-COOLING",
-             "range": None},
+             "range": None, "default": "sea water"},
             {"name": "shaft_angle_deg", "unit": "deg", "type": "number",
-             "why": "CHK-ALIGNMENT; beyond ~12 deg usually means re-routing", "range": [0, 20]},
+             "why": "CHK-ALIGNMENT; beyond ~12 deg usually means re-routing", "range": [0, 20], "default": 8},
             {"name": "ambient_water_temp_c", "unit": "degC", "type": "number",
-             "why": "adverse thermal scenario", "range": [-5, 40]},
+             "why": "adverse thermal scenario", "range": [-5, 40], "default": 25},
         ],
     }
     return (slots.get(assembly_id) or [])[:5]
@@ -86,42 +86,91 @@ def validate_answers(assembly_id, answers):
 
 def configure(assembly_id, answers):
     """Return proposal + structured diff + validation-style checks."""
-    # engine-bay rules
-    checks = []
-    changes = []
-    if answers.get("required_power_kw", 60) > 75:
-        checks.append({"rule": "R-BORE-FIT", "pass": False, "label": "blocked-by-rules",
-                       "detail": "requested power implies larger flow area than the 50 mm strainer; refused to substitute a 50 mm unit",
-                       "alternative": "use >=80 mm strainer (not in bundled KB)"})
-        changes.append({"part": "sea-water-strainer-50mm", "action": "kept",
-                        "reason": "no compatible larger part in bundled library; manual sourcing required"})
-    else:
-        checks.append({"rule": "R-BORE-FIT", "pass": True, "label": "verified-arithmetic",
-                       "detail": "50 mm strainer acceptable for requested power"})
-    # alignment
+    power = float(answers.get("required_power_kw", 60))
+    budget = answers.get("budget_band", "standard")
+    mode = answers.get("cooling_mode", "sea water")
     ang = float(answers.get("shaft_angle_deg", 8))
+    checks, added, removed, modified, accepted, refused = [], [], [], [], [], []
+
+    if mode == "closed loop":
+        # closed loop replaces the raw-water strainer with a heat exchanger;
+        # capacity rule moves from the strainer bore to the (unverified)
+        # exchanger datasheet, so it stays an open item.
+        if budget == "budget":
+            refused.append({
+                "part": "sea-water-strainer-50mm",
+                "reason": "budget band cannot cover the closed-loop heat exchanger swap",
+                "alternative": "raise budget to 'standard' to use closed-loop-heat-exchanger",
+            })
+            checks.append({"rule": "R-CAPACITY-BUDGET", "pass": False, "label": "blocked-by-rules",
+                           "detail": "50 mm strainer retained; closed-loop swap refused under budget band",
+                           "alternative": refused[-1]["alternative"]})
+        else:
+            removed.append("sea-water-strainer-50mm")
+            added.append("closed-loop-heat-exchanger")
+            accepted.append("sea-water-strainer-50mm -> closed-loop-heat-exchanger (closed-loop cooling mode)")
+        checks.append({"rule": "R-CAPACITY", "pass": None, "label": "requires-real-solver-or-datasheet",
+                       "detail": f"closed-loop mode at {power} kW: heat rejection must be confirmed against "
+                                 "an exchanger datasheet (no capacity number is assumed)"})
+    else:
+        if power > 75:
+            if budget == "budget":
+                refused.append({
+                    "part": "sea-water-strainer-50mm",
+                    "reason": "budget band cannot cover the larger cooling intake required above 75 kW",
+                    "alternative": "raise budget to 'standard' and use sea-water-strainer-75mm",
+                })
+                checks.append({"rule": "R-CAPACITY-BUDGET", "pass": False, "label": "blocked-by-rules",
+                               "detail": "50 mm strainer retained; performance swap refused under budget band",
+                               "alternative": refused[-1]["alternative"]})
+            else:
+                removed.append("sea-water-strainer-50mm")
+                added.append("sea-water-strainer-75mm")
+                accepted.append("sea-water-strainer-50mm -> sea-water-strainer-75mm (cooling path, validated)")
+            checks.append({"rule": "R-CAPACITY", "pass": budget != "budget", "label":
+                           "verified-arithmetic" if budget != "budget" else "blocked-by-rules",
+                           "detail": f"{power} kW exceeds the 50 mm strainer concept rating; 75 mm proxy used"
+                                     if budget != "budget" else "larger strainer not affordable under stated budget"})
+        else:
+            checks.append({"rule": "R-CAPACITY", "pass": True, "label": "verified-arithmetic",
+                           "detail": "50 mm strainer concept adequate at requested power"})
+        if mode == "fresh water":
+            modified.append({"part": "sea-water-strainer-50mm", "param": "fluid",
+                             "before": "sea water", "after": "fresh water"})
+
+    if ang > 10:
+        removed.append("thrust-bearing-100mm")
+        added.append("thrust-bearing-120mm")
+        accepted.append("thrust-bearing-100mm -> thrust-bearing-120mm (shaft-angle envelope)")
     checks.append({"rule": "CHK-ALIGNMENT", "pass": ang <= 12, "label": "verified-arithmetic",
                    "detail": f"shaft angle {ang} deg {'within' if ang <= 12 else 'exceeds'} 12 deg limit"})
-    # cooling
-    mode = answers.get("cooling_mode", "sea water")
     checks.append({"rule": "CHK-COOLING", "pass": None, "label": "requires-real-solver-or-datasheet",
                    "detail": f"cooling mode '{mode}': heat rejection and coolant flow to be confirmed"})
+    checks.append({"rule": "CHK-VIBRATION", "pass": None, "label": "requires-real-solver-or-datasheet",
+                   "detail": "mount stiffness and natural frequency not verified"})
 
-    # diff example: parameter modification driven by answers
-    modified = []
-    if "ambient_water_temp_c" in answers:
-        modified.append({"part": "ASM parameters", "param": "ambient_water_temp_c",
-                         "before": 25, "after": answers["ambient_water_temp_c"]})
-    added = []
-    removed = []
-    # scenario result
+    modified = [m for m in modified if m["part"] not in removed + added]
+    # Proposed placement graph: removed parts are replaced in-place by the
+    # corresponding added part so the viewer can render a true before/after.
+    import json as _json
+    from pathlib import Path
+    try:
+        asm = _json.loads((Path(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+                           / "kb" / "assemblies" / (assembly_id + ".json")).read_text())
+        proposed = dict(asm.get("placements", {}))
+        pairs = list(zip(removed, added))
+        for old, new in pairs:
+            if old in proposed:
+                proposed[new] = proposed.pop(old)
+    except Exception:
+        proposed = {}
     all_pass = all(c["pass"] is not False for c in checks)
-    label = "verified-with-open-items" if (all_pass and any(c["pass"] is None for c in checks)) else (
+    has_open = any(c["pass"] is None for c in checks)
+    label = "verified-with-open-items" if (all_pass and has_open) else (
         "verified-arithmetic" if all_pass else "blocked-by-rules")
     return {
-        "assembly": assembly_id, "answers": answers,
-        "label": label, "checks": checks,
+        "assembly": assembly_id, "answers": answers, "label": label, "checks": checks,
         "diff": {"added": added, "removed": removed, "modified": modified},
-        "accepted_swaps": ["cooling intake unchanged (fit verified)"] if all_pass else [],
-        "refused_swaps": [c.get("alternative") for c in checks if c.get("pass") is False],
+        "proposed_placements": proposed,
+        "accepted_swaps": accepted, "refused_swaps": refused,
     }

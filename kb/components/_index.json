@@ -1,6 +1,6 @@
 {
  "schema": "0.1",
- "count": 24,
+ "count": 27,
  "components": [
   {
    "id": "spur-gear-18t-m2",
@@ -121,6 +121,21 @@
    "id": "ground-link-150",
    "label": "Ground link 150 mm (virtual)",
    "category": "linkages"
+  },
+  {
+   "id": "sea-water-strainer-75mm",
+   "label": "Sea-water strainer 75 mm",
+   "category": "cooling"
+  },
+  {
+   "id": "thrust-bearing-120mm",
+   "label": "Thrust/pillow block 120",
+   "category": "bearings"
+  },
+  {
+   "id": "closed-loop-heat-exchanger",
+   "label": "Closed-loop heat exchanger (conceptual)",
+   "category": "cooling"
   }
  ]
 }

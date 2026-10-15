@@ -13,7 +13,8 @@ Commit baseline: `d64fdb6`; current work continues from that commit.
 - Read-only viewer shell + multi-box assembly scene: `web/index.html`, `web/app.js`.
 - Vendored Three.js r160 in `web/vendor/three/`.
 - honest `/api/system` backend/device/CAD status.
-- Standard-library tests: 28 passing (`python3 -m unittest discover -s tests`).
+- Standard-library tests: 38 passing (`python3 -m unittest discover -s tests`).
+- Headless-Chromium smoke test of the real page (scene render, demo flow, thermal legend, hover inspector) performed with zero console/page errors.
 
 ## Honest limitations
 

@@ -223,3 +223,27 @@ Run tests:
 ```bash
 python3 -m unittest discover -s tests
 ```
+
+## Run (verified in this Codespace)
+
+```bash
+python3 tools/serve.py 8765      # stdlib only; no GPU, no paid API required
+# open http://127.0.0.1:8765
+python3 -m unittest discover -s tests
+```
+
+Environment switches:
+- `MECHCOPILOT_OFFLINE=1` — skip all network CAD sync; run from `kb/assets/cad` seed only.
+- `LLM_URL=... LLM_MODEL=...` — optional OpenAI-compatible local model (Ollama / llama.cpp).
+- `pip install -r requirements-cad.txt` — optional build123d kernel for real STEP mesh extraction.
+
+Demo flow: click **Run demo flow** (or type "Design an affordable engine installation for this
+yacht"). The agent retrieves `ASM-ENGINE-BAY-01`, proposes a validated swap, refuses one swap when
+the budget band cannot cover it, and renders the read-only scene with Original / Proposed toggles.
+
+Hardware status measured here: `backend=offline`, `device=cpu`, `has_kfd=false`, `rocm_smi=false`.
+No AMD GPU acceleration was detected or claimed.
+
+Limitations: engine parts are labelled conceptual proxies (never presented as manufacturer models);
+thermal values are lumped-capacitance estimates with stated assumptions, not CFD/FEM; authentic
+detailed meshes require the optional build123d path.

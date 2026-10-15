@@ -70,7 +70,11 @@ def validate_step(path):
             full = f.read()
         if not ("HEADER;" in full and "DATA;" in full and full.count("ENDSEC;") >= 2):
             return False, "MALFORMED_STEP", {}
-    full = open(path, "r", encoding="utf-8", errors="replace").read() if os.path.getsize(path) < (2*1024*1024) else head
+    if os.path.getsize(path) < (2*1024*1024):
+        with open(path, "r", encoding="utf-8", errors="replace") as f:
+            full = f.read()
+    else:
+        full = head
     units = "mm"
     lower = full.lower()
     if "inch" in lower or "imperial" in lower or "foot" in lower:
@@ -178,6 +182,8 @@ def fetch_tree():
     cached = _load_json(TREE)
     if cached and cached.get("commit") and cached.get("tree"):
         return cached
+    if os.environ.get("MECHCOPILOT_OFFLINE") == "1":
+        return {"commit": None, "tree": [], "error": "offline mode"}
     try:
         import urllib.request
         # resolve HEAD commit of default branch
@@ -275,7 +281,7 @@ def bootstrap(max_parts=12, quiet=True):
                 if ok:
                     entries[sha] = {
                         "source": "FreeCAD/FreeCAD-library",
-                        "url": url if 'url' in locals() else _raw_url(commit, path),
+                        "url": _raw_url(commit, path),
                         "commit_sha": commit,
                         "git_blob_sha": sha,
                         "path": path,
@@ -317,9 +323,17 @@ def start_background(max_parts=12):
 def cad_state():
     idx = _load_json(INDEX, {"entries": {}})
     entries = idx.get("entries", {}) if isinstance(idx, dict) else {}
+    seed = _load_json(os.path.join(ROOT, "kb", "seed_manifest.json"), {"count": 0, "assets": []})
+    missing = [a["path"] for a in seed.get("assets", []) if not os.path.isfile(os.path.join(ROOT, "kb", a["path"]))]
+    state = "seed-only"
+    if entries:
+        state = "seed-plus-cache"
     return {
-        "source_state": "seed-plus-cache" if entries else "seed-only",
+        "source_state": state,
+        "seed_parts": int(seed.get("count", 0)) - len(missing),
+        "seed_missing": missing,
         "cached_parts": len(entries),
         "commit": idx.get("commit"),
         "rejects": sum(1 for _ in open(REJECTS)) if os.path.exists(REJECTS) else 0,
+        "offline_mode": os.environ.get("MECHCOPILOT_OFFLINE") == "1",
     }

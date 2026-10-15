@@ -27,3 +27,20 @@ class CadlibTests(unittest.TestCase):
             magic=f.read(4)
         self.assertEqual(magic, b"glTF")
         os.remove(p)
+    def test_seed_state(self):
+        st=cadlib.cad_state()
+        self.assertGreaterEqual(st["seed_parts"],1)
+        self.assertEqual(st["seed_missing"],[])
+    def test_offline_mode_no_network(self):
+        saved=None
+        if os.path.isfile(cadlib.TREE):
+            saved=cadlib.TREE+".bak"
+            os.replace(cadlib.TREE, saved)
+        os.environ["MECHCOPILOT_OFFLINE"]="1"
+        try:
+            t=cadlib.fetch_tree()
+            self.assertEqual(t.get("commit"), None)
+        finally:
+            os.environ.pop("MECHCOPILOT_OFFLINE",None)
+            if saved and os.path.isfile(saved):
+                os.replace(saved, cadlib.TREE)

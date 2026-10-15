@@ -103,12 +103,13 @@ def agent_reply(prompt):
     try:
         proposal = kb_agent.propose_change(intent["assembly"], intent["changes"] or {})
         label = proposal["label"]
-    except Exception as e:
+        validation = proposal.get("validation", {})
+    except Exception:
         label = "unverified-proposal"
-        proposal = {"label": label, "validation": {"results": [], "all_pass": False, "has_open_items": True}}
+        validation = {"results": [], "all_pass": False, "has_open_items": True}
     return {"api_version": API_VERSION, "label": label, "answer": intent["answer"],
             "changes": intent["changes"], "assembly": intent["assembly"],
-            "validation": proposal.get("validation", {}) if isinstance(proposal, dict) else {},
+            "validation": validation,
             "citations": intent["citations"], "open_items": intent["open_items"],
             "planner": ("llm" if intent_name else "regex-fallback")}
 
@@ -152,10 +153,12 @@ def _assembly_with_preview(eid):
         return None
     pv = kb_agent.preview_paths(eid)
     preview = None
-    if pv and pv.get("glb"):
-        preview = "/kb-assets/" + pv["glb"].split("kb/")[-1]
-    elif pv and pv.get("svg"):
-        preview = "/kb-assets/" + pv["svg"].split("kb/")[-1]
+    for key in ("glb", "svg"):
+        if pv and pv.get(key):
+            rel = pv[key].split("kb/")[-1]
+            if os.path.isfile(os.path.join(KB, rel)):
+                preview = "/kb-assets/" + rel
+                break
     return {"entry": e, "preview": preview}
 
 
@@ -206,9 +209,11 @@ class Handler(BaseHTTPRequestHandler):
         q = parse_qs(u.query)
         if u.path in ("/", "/index.html"):
             return self._static(os.path.join(WEB, "index.html"), "text/html")
-        if u.path.startswith("/vendor/") or u.path.startswith("/web/"):
-            p = os.path.realpath(os.path.join(HERE, u.path.lstrip("/")))
-            if not p.startswith(HERE):
+        if u.path == "/favicon.ico":
+            return self._send(204, b"", "image/x-icon")
+        if u.path.startswith("/web/"):
+            p = os.path.realpath(os.path.join(WEB, u.path[len("/web/"):]))
+            if not p.startswith(os.path.realpath(WEB) + os.sep) and p != os.path.realpath(WEB):
                 return self._send(403, error("FORBIDDEN", "forbidden")[1])
             ctype = "application/javascript" if p.endswith(".js") else "text/css" if p.endswith(".css") else "application/octet-stream"
             return self._static(p, ctype)
@@ -308,15 +313,18 @@ class Handler(BaseHTTPRequestHandler):
             cp = float(data.get("cp_j_per_kgk", 450) or 450)
             missing = ["coolant flow rate", "friction coefficient", "material grade"]
             scenarios = {}
+            components = {}
             for name in ("nominal", "best", "adverse"):
                 scenarios[name] = sim.thermal_engine_bay(rated, name, area, mass, cp, missing)
+                components[name] = sim.thermal_components(asm, name, rated, area, mass, cp, missing)
             engine_ratios = sim.gear_ratio(18, 45)
             frames = []
             for i in range(0, 361, 10):
                 sol = sim.fourbar_positions(150, 60, 120, 80, i)
                 frames.append({"t": i, "fourbar_ok": sol is not None})
             return self._send(200, {"api_version": API_VERSION, "assembly": asm,
-                                    "scenarios": scenarios, "min_transmission_angle": sim.fourbar_min_transmission_angle(150, 60, 120, 80)[0],
+                                    "scenarios": scenarios, "components": components,
+                                    "min_transmission_angle": sim.fourbar_min_transmission_angle(150, 60, 120, 80)[0],
                                     "propeller_rpm_factor": sim.kinematics_engine_bay(0, engine_ratios)["propeller_rpm_factor"],
                                     "note": "thermal outputs are estimates (lumped-capacitance)"})
         sc, b = error("NOT_FOUND", "unknown path", 404)

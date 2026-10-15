@@ -1,0 +1,37 @@
+{
+ "id": "closed-loop-heat-exchanger",
+ "type": "component",
+ "category": "cooling",
+ "label": "Closed-loop heat exchanger (conceptual)",
+ "summary": "Conceptual keel-cooler style heat exchanger for closed-loop cooling mode. Conceptual proxy only - real sizing requires a heat-rejection calculation and a datasheet.",
+ "parameters": {
+  "rejected_heat_kw": {
+   "value": null,
+   "note": "must come from a heat-rejection calculation, not assumed"
+  }
+ },
+ "geometry": {
+  "bbox_mm": [320, 220, 180],
+  "volume_mm3": null
+ },
+ "asset": {
+  "preview_glb": "assets/previews/closed-loop-heat-exchanger.glb"
+ },
+ "interfaces": [],
+ "connections": {
+  "accepts": [],
+  "mates_with": ["engine-block-proxy"],
+  "joint": "conceptual"
+ },
+ "governing": {
+  "principles": ["PR-THM-01"]
+ },
+ "checks": [
+  "conceptual proxy only",
+  "heat rejection capacity unverified"
+ ],
+ "provenance": {
+  "source": "authored parametric conceptual proxy (no real part)",
+  "license": "CC0-1.0"
+ }
+}

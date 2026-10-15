@@ -1,0 +1,78 @@
+{
+ "schema": "1",
+ "count": 12,
+ "assets": [
+  {
+   "path": "assets/cad/bearing-608zz.step",
+   "sha256": "45246a4cf1bc63c8186ad8de22a74f44a63aecb450294356592c321bf281e3d3",
+   "source": "bundled",
+   "license": "see component provenance"
+  },
+  {
+   "path": "assets/cad/coupler-link-120.step",
+   "sha256": "362bdac0167d5a861ff8a2de90bed41f1afb34e737b75045ace20f31080048f6",
+   "source": "bundled",
+   "license": "see component provenance"
+  },
+  {
+   "path": "assets/cad/gt2-pulley-16t.step",
+   "sha256": "7639554de256c584b3bbe731a5a943e7b082f2aa0b804069dd1fa88dac6a9eff",
+   "source": "bundled",
+   "license": "see component provenance"
+  },
+  {
+   "path": "assets/cad/housing-plate.step",
+   "sha256": "b088452bd4b69864c349d50e743cc0a28479be3226abb694ac271207fa75f4b7",
+   "source": "bundled",
+   "license": "see component provenance"
+  },
+  {
+   "path": "assets/cad/lever-arm-80.step",
+   "sha256": "61424fa0fb14d8531e98a14d9892d07c8d9c4d9c3bdf54c4341be823fae05319",
+   "source": "bundled",
+   "license": "see component provenance"
+  },
+  {
+   "path": "assets/cad/pin-6mm.step",
+   "sha256": "cc1e9be85cd15e67468a17a81cb1d13e03659787632a6b891071064c87ed7348",
+   "source": "bundled",
+   "license": "see component provenance"
+  },
+  {
+   "path": "assets/cad/pipe-flange-dn25.step",
+   "sha256": "a1f3587c17e07d7997093385448e65b5b528d5a949c99b03bccdff567e150bba",
+   "source": "bundled",
+   "license": "see component provenance"
+  },
+  {
+   "path": "assets/cad/shaft-6mm.step",
+   "sha256": "efdbc043b2efa0186e717f8a7c8f5f2c9ac0d916212163c56b6d8a18d31f01e1",
+   "source": "bundled",
+   "license": "see component provenance"
+  },
+  {
+   "path": "assets/cad/spring-stub.step",
+   "sha256": "34fa8bfc7e5dc2ffeff5d450686996b1ac320a076e854c4928bbff780d01d0aa",
+   "source": "bundled",
+   "license": "see component provenance"
+  },
+  {
+   "path": "assets/cad/spur-gear-18t-m2.step",
+   "sha256": "b4fcfbe6ee08dee12633f0486f4f34208f844cf4e9091b660a4db1e2314a83b9",
+   "source": "bundled",
+   "license": "see component provenance"
+  },
+  {
+   "path": "assets/cad/spur-gear-30t-m2.step",
+   "sha256": "c2edb11a05e519d1536e259625092b99e4074c1c7d69343ffd983dbcb0842521",
+   "source": "bundled",
+   "license": "see component provenance"
+  },
+  {
+   "path": "assets/cad/valve-body-dn25.step",
+   "sha256": "9439f829f224ffa1de5ed4fc71f7e024cd9c2b7064e470190345618c2883d145",
+   "source": "bundled",
+   "license": "see component provenance"
+  }
+ ]
+}
