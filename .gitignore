@@ -1,8 +1,0 @@
-# caches / runtime
-var/
-kb/assets/previews/*.bin
-*.pyc
-__pycache__/
-*.log
-node_modules/
-.tmp/

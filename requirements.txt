@@ -1,3 +1,0 @@
-# Core backend has no third-party dependencies (stdlib only).
-# Optional CAD generation/extraction toolchain:
-#   pip install -r requirements-cad.txt
