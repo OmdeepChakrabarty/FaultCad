@@ -1,0 +1,26 @@
+{
+  "name": "faultcad",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Agent-native 3D isometric CAD illustration and fault-propagation viewer",
+  "type": "module",
+  "engines": {
+    "node": ">=20.0.0",
+    "pnpm": ">=9.0.0"
+  },
+  "scripts": {
+    "build": "pnpm -r --filter './packages/*' build && pnpm --filter @faultcad/viewer build",
+    "typecheck": "pnpm -r typecheck",
+    "test": "pnpm -r test",
+    "faultcad": "node packages/bridge/dist/src/cli.js",
+    "faultcad-mcp": "node packages/bridge/dist/src/mcp-server.js",
+    "viewer:dev": "pnpm --filter @faultcad/viewer dev",
+    "viewer:build": "pnpm --filter @faultcad/viewer build",
+    "smoke:viewer": "node scripts/smoke-viewer.mjs"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "playwright": "^1.49.1",
+    "typescript": "^5.7.2"
+  }
+}

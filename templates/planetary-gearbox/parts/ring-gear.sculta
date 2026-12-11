@@ -1,0 +1,7 @@
+units("mm")
+
+# 42-tooth internal ring gear with mesh backlash clearance (m=3.10)
+_blank = cyl(78, 22, segs=48) | move(0, 0, 0)
+_internal_teeth = gear(teeth=42, module=3.10, h=28, pressure_angle=20, bore=0) | rot(0, 0, 4.2857)
+
+ring_gear = _blank | cut(_internal_teeth)

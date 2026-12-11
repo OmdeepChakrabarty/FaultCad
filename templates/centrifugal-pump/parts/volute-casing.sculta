@@ -1,0 +1,30 @@
+units("mm")
+
+# Volute outer shell oriented along Y (shaft axis), cavity y in [-26, +20]
+_drum = cyl(72, 48, segs=32) | rot(90, 0, 0) | move(0, -2, 0)
+_front_face = cyl(42, 24, segs=24) | rot(90, 0, 0) | move(0, -36, 0)
+_suction_flange = cyl(52, 8, segs=24) | rot(90, 0, 0) | move(0, -44, 0)
+
+# Tangential discharge nozzle pointing +Z at x = +48
+_nozzle = cyl(24, 72, segs=24) | move(48, -2, 56)
+_nozzle_flange = cyl(36, 8, segs=24) | move(48, -2, 88)
+
+# Pedestal mounting foot at bottom (stays within y in [-26, +22] to clear casing-cover)
+_foot_web = box(54, 44, 30) | move(0, -2, -63)
+_foot_plate = box(120, 48, 12) | move(0, -2, -78)
+
+# Internal fluid cavity (y in [-20, +24], leaving 6 mm front wall) and bores
+_cavity = cyl(56, 44, segs=32) | rot(90, 0, 0) | move(0, 2, 0)
+_suction_bore = cyl(22, 60, segs=24) | rot(90, 0, 0) | move(0, -34, 0)
+_discharge_bore = cyl(17, 92, segs=24) | move(48, -2, 52)
+
+volute_casing = _drum
+  | add(_front_face)
+  | add(_suction_flange)
+  | add(_nozzle)
+  | add(_nozzle_flange)
+  | add(_foot_web)
+  | add(_foot_plate)
+  | cut(_cavity)
+  | cut(_suction_bore)
+  | cut(_discharge_bore)

@@ -1,0 +1,433 @@
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: #F5F2EA;
+  color: #111111;
+}
+
+.app-shell {
+  display: grid;
+  grid-template-rows: 54px 1fr;
+  grid-template-columns: 1fr 324px;
+  width: 100%;
+  height: 100%;
+}
+
+.topbar {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 16px;
+  background: #FFFFFF;
+  border-bottom: 2px solid #111111;
+}
+
+.topbar-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.brand-tag {
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-weight: 800;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  background: #111111;
+  color: #FFE500;
+  padding: 4px 8px;
+  border-radius: 2px;
+}
+
+.machine-select {
+  border: 2px solid #111111;
+  border-radius: 2px;
+  background: #FFFFFF;
+  color: #111111;
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 4px 8px;
+  box-shadow: 2px 2px 0 #111111;
+  cursor: pointer;
+}
+
+.badge {
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 2px;
+  background: #4ADE80;
+  color: #111111;
+  border: 2px solid #111111;
+  box-shadow: 2px 2px 0 #111111;
+}
+
+.controls-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.btn {
+  border: 2px solid #111111;
+  border-radius: 2px;
+  background: #FFFFFF;
+  color: #111111;
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 4px 9px;
+  box-shadow: 2px 2px 0 #111111;
+  cursor: pointer;
+  transition: transform 60ms ease, box-shadow 60ms ease, background-color 80ms ease;
+}
+
+.btn:hover:not(:disabled) {
+  background: #F5F2EA;
+}
+
+.btn:active:not(:disabled) {
+  transform: translate(2px, 2px);
+  box-shadow: none;
+}
+
+.btn-active {
+  background: #FFE500;
+  color: #111111;
+}
+
+.btn-active:hover:not(:disabled) {
+  background: #FFD600;
+}
+
+.btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+.viewport {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  background-color: #F5F2EA;
+  background-image: radial-gradient(#C7C2B6 1.15px, transparent 1.15px);
+  background-size: 20px 20px;
+}
+
+.sidebar {
+  background: #FFFFFF;
+  border-left: 2px solid #111111;
+  padding: 14px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.section-label {
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #111111;
+  margin-bottom: 6px;
+}
+
+.panel-card,
+.cutaway-box,
+.fault-box {
+  border: 2px solid #111111;
+  border-radius: 2px;
+  padding: 10px;
+  background: #FFFFFF;
+  box-shadow: 3px 3px 0 #111111;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.selected-card {
+  border: 2px solid #111111;
+  border-radius: 2px;
+  padding: 10px;
+  background: #FFE500;
+  box-shadow: 3px 3px 0 #111111;
+}
+
+.part-card {
+  border: 2px solid #111111;
+  border-radius: 2px;
+  padding: 8px 10px;
+  cursor: pointer;
+  background: #FFFFFF;
+  box-shadow: 2px 2px 0 #111111;
+  transition: transform 60ms ease, box-shadow 60ms ease;
+}
+
+.part-card:hover {
+  background: #F5F2EA;
+}
+
+.part-card:active {
+  transform: translate(2px, 2px);
+  box-shadow: none;
+}
+
+.part-card.selected {
+  background: #FFE500;
+}
+
+.part-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 12px;
+  font-weight: 700;
+  gap: 6px;
+}
+
+.swatch {
+  width: 11px;
+  height: 11px;
+  border-radius: 1px;
+  border: 1.5px solid #111111;
+  display: inline-block;
+  margin-right: 7px;
+  vertical-align: -1px;
+}
+
+.part-meta {
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 10px;
+  color: #333333;
+  margin-top: 4px;
+}
+
+.mono {
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+/* Neubrutalist Sliders & Checkboxes */
+.nb-range {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 10px;
+  background: #E8E3D5;
+  border: 2px solid #111111;
+  border-radius: 0;
+  outline: none;
+  cursor: pointer;
+}
+
+.nb-range:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.nb-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  background: #FFE500;
+  border: 2px solid #111111;
+  border-radius: 0;
+  box-shadow: 1px 1px 0 #111111;
+  cursor: pointer;
+}
+
+.nb-range::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  background: #FFE500;
+  border: 2px solid #111111;
+  border-radius: 0;
+  box-shadow: 1px 1px 0 #111111;
+  cursor: pointer;
+}
+
+.nb-check {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 15px;
+  height: 15px;
+  border: 2px solid #111111;
+  border-radius: 1px;
+  background: #FFFFFF;
+  display: inline-grid;
+  place-content: center;
+  cursor: pointer;
+  margin: 0;
+}
+
+.nb-check:checked {
+  background: #FFE500;
+}
+
+.nb-check:checked::after {
+  content: "";
+  width: 7px;
+  height: 7px;
+  background: #111111;
+}
+
+/* Perimeter Callout Pins */
+.callout-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.callout-svg {
+  width: 100%;
+  height: 100%;
+}
+
+.callout-pill {
+  position: absolute;
+  pointer-events: auto;
+  background: #FFFFFF;
+  color: #111111;
+  border: 2px solid #111111;
+  border-radius: 2px;
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 3px 8px;
+  white-space: nowrap;
+  max-width: 180px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  cursor: pointer;
+  box-shadow: 2px 2px 0 #111111;
+  transform: translateY(-50%);
+}
+
+.callout-pill.callout-left {
+  transform: translate(-100%, -50%);
+}
+
+.callout-pill.callout-right {
+  transform: translate(0, -50%);
+}
+
+.cutaway-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.cutaway-scope {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: #111111;
+  cursor: pointer;
+}
+
+.cutaway-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.cutaway-check {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 12px;
+  font-weight: 800;
+  width: 38px;
+  cursor: pointer;
+}
+
+/* Fault Propagation Inspector */
+.fault-legend {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: #111111;
+}
+
+.legend-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 1px;
+  border: 1.5px solid #111111;
+  display: inline-block;
+}
+
+.fault-step {
+  border: 2px solid #111111;
+  border-left-width: 5px;
+  border-left-color: #FF9F1C;
+  border-radius: 2px;
+  background: #FFFFFF;
+  padding: 6px 8px;
+  cursor: pointer;
+  box-shadow: 2px 2px 0 #111111;
+}
+
+.fault-step.depth-2 {
+  border-left-color: #FFE500;
+}
+
+.fault-step-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 11px;
+  font-weight: 700;
+  gap: 4px;
+}
+
+.sev-pill {
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 9px;
+  font-weight: 800;
+  text-transform: uppercase;
+  padding: 1px 5px;
+  border: 1.5px solid #111111;
+  border-radius: 2px;
+}
+
+.sev-critical {
+  background: #FF3B30;
+  color: #FFFFFF;
+}
+
+.sev-degraded {
+  background: #FF9F1C;
+  color: #111111;
+}
+
+.sev-warning {
+  background: #FFE500;
+  color: #111111;
+}

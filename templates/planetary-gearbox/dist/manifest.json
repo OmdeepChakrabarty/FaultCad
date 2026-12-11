@@ -1,0 +1,182 @@
+{
+  "schemaVersion": "1.0.0",
+  "machineId": "planetary-gearbox",
+  "title": "Epicyclic Planetary Gearbox",
+  "units": "mm",
+  "boundingBox": {
+    "min": [
+      -104,
+      -56,
+      -104
+    ],
+    "max": [
+      104,
+      72,
+      104
+    ]
+  },
+  "parts": [
+    {
+      "partId": "gearbox-housing",
+      "nodeName": "gearbox-housing",
+      "parentId": null,
+      "subsystem": "housing",
+      "colorHex": "#6c93b5",
+      "explodeVector": [
+        0,
+        -45,
+        0
+      ],
+      "explodeOrder": 1,
+      "cutawayGroup": "housing",
+      "callout": {
+        "label": "Gearbox Housing",
+        "summary": "Flanged cylindrical outer shell supporting ring gear and shaft bearings",
+        "nominalSpec": "OD 176 mm, Base mounting flange",
+        "anchorWorld": [
+          88,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "partId": "ring-gear",
+      "nodeName": "ring-gear",
+      "parentId": null,
+      "subsystem": "ring",
+      "colorHex": "#86a3bf",
+      "explodeVector": [
+        0,
+        40,
+        0
+      ],
+      "explodeOrder": 1,
+      "cutawayGroup": "housing",
+      "callout": {
+        "label": "Internal Ring Gear",
+        "summary": "Stationary 42-tooth internal annulus meshing with planet gears",
+        "nominalSpec": "42T, Mod 3.0 mm, OD 156 mm",
+        "anchorWorld": [
+          78,
+          12,
+          0
+        ]
+      }
+    },
+    {
+      "partId": "sun-gear",
+      "nodeName": "sun-gear",
+      "parentId": null,
+      "subsystem": "input",
+      "colorHex": "#e5ac44",
+      "explodeVector": [
+        0,
+        -90,
+        0
+      ],
+      "explodeOrder": 2,
+      "callout": {
+        "label": "Sun Gear & Input Shaft",
+        "summary": "Central 18-tooth driving pinion coupled to prime mover shaft",
+        "nominalSpec": "18T, Mod 3.0 mm, Shaft Dia 20 mm",
+        "anchorWorld": [
+          0,
+          -45,
+          0
+        ]
+      }
+    },
+    {
+      "partId": "planet-gears",
+      "nodeName": "planet-gears",
+      "parentId": null,
+      "subsystem": "planets",
+      "colorHex": "#d96b4e",
+      "explodeVector": [
+        0,
+        85,
+        0
+      ],
+      "explodeOrder": 2,
+      "callout": {
+        "label": "3x Planet Gears",
+        "summary": "12-tooth orbital idler gears sharing torque between sun and ring",
+        "nominalSpec": "3x 12T, Mod 3.0 mm, Orbit R 45 mm",
+        "anchorWorld": [
+          45,
+          14,
+          0
+        ]
+      }
+    },
+    {
+      "partId": "planet-carrier",
+      "nodeName": "planet-carrier",
+      "parentId": null,
+      "subsystem": "output",
+      "colorHex": "#b4bfc9",
+      "explodeVector": [
+        0,
+        135,
+        0
+      ],
+      "explodeOrder": 3,
+      "callout": {
+        "label": "Planet Carrier & Output",
+        "summary": "Tri-pin output spider collecting orbital motion at 3.33:1 reduction",
+        "nominalSpec": "3x 15 mm pins, Output shaft Dia 28 mm",
+        "anchorWorld": [
+          0,
+          62,
+          0
+        ]
+      }
+    }
+  ],
+  "faultGraph": {
+    "edges": [
+      {
+        "fromPartId": "sun-gear",
+        "toPartId": "planet-gears",
+        "faultMode": "sun-tooth-spalling",
+        "severity": "critical",
+        "mechanism": "High cyclic Hertzian contact stress pits sun gear tooth flanks",
+        "symptom": "Mesh-frequency impact shock transferred to all 3 planet gears"
+      },
+      {
+        "fromPartId": "planet-gears",
+        "toPartId": "planet-carrier",
+        "faultMode": "carrier-pin-wear",
+        "severity": "critical",
+        "mechanism": "Shock-loaded planet bores fret and score carrier journal pins",
+        "symptom": "Output shaft backlash and torsional vibration spike"
+      },
+      {
+        "fromPartId": "planet-gears",
+        "toPartId": "ring-gear",
+        "faultMode": "annulus-tooth-scoring",
+        "severity": "degraded",
+        "mechanism": "Spalled planet tooth debris embeds in ring gear mesh",
+        "symptom": "Elevated gear-mesh acoustic whine and localized wear"
+      },
+      {
+        "fromPartId": "planet-carrier",
+        "toPartId": "gearbox-housing",
+        "faultMode": "housing-bearing-fretting",
+        "severity": "warning",
+        "mechanism": "Carrier radial runout overloads housing output bearing bore",
+        "symptom": "Casing thermal rise and acoustic resonance"
+      }
+    ]
+  },
+  "verificationReceipt": {
+    "engine": "sculta+bvh",
+    "watertight": true,
+    "minClearanceMm": 0.23,
+    "maxPenetrationMm": 0,
+    "passed": true,
+    "irHash": "9421966796c2",
+    "verifiedAt": "2026-12-11T07:10:31.557Z"
+  }
+}

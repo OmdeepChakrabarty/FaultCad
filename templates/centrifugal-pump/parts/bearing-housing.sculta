@@ -1,0 +1,12 @@
+units("mm")
+
+# Bearing pedestal housing supporting shaft (y in [+72, +144], base z=-84..-72)
+_barrel = cyl(34, 72, segs=24) | rot(90, 0, 0) | move(0, 108, 0)
+_pedestal = box(42, 56, 60) | move(0, 108, -44)
+_base = box(96, 68, 12) | move(0, 108, -78)
+_bore = cyl(18, 80, segs=24) | rot(90, 0, 0) | move(0, 108, 0)
+
+bearing_housing = _barrel
+  | add(_pedestal)
+  | add(_base)
+  | cut(_bore)

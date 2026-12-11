@@ -1,0 +1,10 @@
+units("mm")
+
+# Mechanical seal gland collar + rotary seal ring (y in [+47, +68])
+_gland = cyl(30, 10, segs=24) | rot(90, 0, 0) | move(0, 52, 0)
+_bellows = cyl(21, 11, segs=24) | rot(90, 0, 0) | move(0, 62.5, 0)
+_bore = cyl(11.5, 30, segs=24) | rot(90, 0, 0) | move(0, 57.5, 0)
+
+mechanical_seal = _gland
+  | add(_bellows)
+  | cut(_bore)

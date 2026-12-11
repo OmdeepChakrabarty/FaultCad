@@ -1,0 +1,14 @@
+units("mm")
+
+# Flanged outer gearbox housing enclosing ring gear (ri=80 > ring ro=78)
+_shell = pipe(90, 80, 44) | move(0, 0, 0)
+_base_flange = pipe(104, 80, 10) | move(0, 0, -17)
+_bottom_cap = cyl(90, 8, segs=32) | move(0, 0, -26)
+_input_collar = cyl(24, 16, segs=24) | move(0, 0, -34)
+_input_bore = cyl(11, 40, segs=24) | move(0, 0, -30)
+
+gearbox_housing = _shell
+  | add(_base_flange)
+  | add(_bottom_cap)
+  | add(_input_collar)
+  | cut(_input_bore)

@@ -1,0 +1,10 @@
+units("mm")
+
+# Rear casing cover & stuffing box housing (y in [+22.5, +46.5])
+_flange = cyl(72, 10, segs=32) | rot(90, 0, 0) | move(0, 27.5, 0)
+_neck = cyl(34, 14, segs=24) | rot(90, 0, 0) | move(0, 39.5, 0)
+_bore = cyl(24, 30, segs=24) | rot(90, 0, 0) | move(0, 34.5, 0)
+
+casing_cover = _flange
+  | add(_neck)
+  | cut(_bore)

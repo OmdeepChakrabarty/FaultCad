@@ -1,0 +1,206 @@
+{
+  "schemaVersion": "1.0.0",
+  "machineId": "centrifugal-pump",
+  "title": "Single-Stage Centrifugal Pump",
+  "units": "mm",
+  "boundingBox": {
+    "min": [
+      -72,
+      -84,
+      -176
+    ],
+    "max": [
+      84,
+      92,
+      48
+    ]
+  },
+  "parts": [
+    {
+      "partId": "volute-casing",
+      "nodeName": "volute-casing",
+      "parentId": null,
+      "subsystem": "housing",
+      "colorHex": "#6c93b5",
+      "explodeVector": [
+        0,
+        0,
+        40
+      ],
+      "explodeOrder": 1,
+      "cutawayGroup": "casing",
+      "callout": {
+        "label": "Volute Casing",
+        "summary": "Spiral pressure housing converting kinetic energy to head pressure",
+        "nominalSpec": "OD 144 mm, Discharge DN40",
+        "anchorWorld": [
+          48,
+          92,
+          0
+        ]
+      }
+    },
+    {
+      "partId": "impeller",
+      "nodeName": "impeller",
+      "parentId": null,
+      "subsystem": "rotor",
+      "colorHex": "#e5ac44",
+      "explodeVector": [
+        0,
+        0,
+        85
+      ],
+      "explodeOrder": 2,
+      "callout": {
+        "label": "6-Vane Impeller",
+        "summary": "Radial shrouded rotor imparting angular momentum to fluid",
+        "nominalSpec": "Dia 100 mm, 6 radial vanes",
+        "anchorWorld": [
+          0,
+          42,
+          8
+        ]
+      }
+    },
+    {
+      "partId": "casing-cover",
+      "nodeName": "casing-cover",
+      "parentId": null,
+      "subsystem": "housing",
+      "colorHex": "#86a3bf",
+      "explodeVector": [
+        0,
+        0,
+        -45
+      ],
+      "explodeOrder": 1,
+      "cutawayGroup": "casing",
+      "callout": {
+        "label": "Stuffing Box Cover",
+        "summary": "Rear pressure boundary and mechanical seal mounting face",
+        "nominalSpec": "Flange OD 144 mm, Seal bore 48 mm",
+        "anchorWorld": [
+          0,
+          64,
+          -34
+        ]
+      }
+    },
+    {
+      "partId": "mechanical-seal",
+      "nodeName": "mechanical-seal",
+      "parentId": null,
+      "subsystem": "sealing",
+      "colorHex": "#d96b4e",
+      "explodeVector": [
+        0,
+        0,
+        -90
+      ],
+      "explodeOrder": 2,
+      "callout": {
+        "label": "Mechanical Seal",
+        "summary": "Spring-loaded rotary/stationary face seal isolating pumped fluid",
+        "nominalSpec": "23 mm shaft sleeve, SiC/Carbon faces",
+        "anchorWorld": [
+          0,
+          28,
+          -56
+        ]
+      }
+    },
+    {
+      "partId": "bearing-housing",
+      "nodeName": "bearing-housing",
+      "parentId": null,
+      "subsystem": "support",
+      "colorHex": "#7b8b9a",
+      "explodeVector": [
+        0,
+        0,
+        -135
+      ],
+      "explodeOrder": 1,
+      "cutawayGroup": "support",
+      "callout": {
+        "label": "Bearing Pedestal",
+        "summary": "Cast-iron support frame carrying radial and axial shaft bearings",
+        "nominalSpec": "Bore 36 mm, Base height 78 mm",
+        "anchorWorld": [
+          0,
+          34,
+          -108
+        ]
+      }
+    },
+    {
+      "partId": "drive-shaft",
+      "nodeName": "drive-shaft",
+      "parentId": null,
+      "subsystem": "rotor",
+      "colorHex": "#b4bfc9",
+      "explodeVector": [
+        0,
+        0,
+        -185
+      ],
+      "explodeOrder": 3,
+      "callout": {
+        "label": "Drive Shaft",
+        "summary": "Stepped stainless shaft transmitting motor torque to impeller",
+        "nominalSpec": "Dia 21.6 mm / 28 mm journal, L 198 mm",
+        "anchorWorld": [
+          0,
+          11,
+          -165
+        ]
+      }
+    }
+  ],
+  "faultGraph": {
+    "edges": [
+      {
+        "fromPartId": "mechanical-seal",
+        "toPartId": "bearing-housing",
+        "faultMode": "seal-weep-contamination",
+        "severity": "critical",
+        "mechanism": "Pumped fluid leaks past worn seal faces into bearing pedestal",
+        "symptom": "Grease washout and bearing raceway overheating"
+      },
+      {
+        "fromPartId": "bearing-housing",
+        "toPartId": "drive-shaft",
+        "faultMode": "bearing-seizure",
+        "severity": "critical",
+        "mechanism": "Spalled bearing rollers lock journal and raise radial runout",
+        "symptom": "High vibration spike and scored shaft journal"
+      },
+      {
+        "fromPartId": "drive-shaft",
+        "toPartId": "impeller",
+        "faultMode": "shaft-deflection",
+        "severity": "degraded",
+        "mechanism": "Excessive shaft deflection causes eccentric impeller orbit",
+        "symptom": "Vane tip rub and surging discharge pressure"
+      },
+      {
+        "fromPartId": "impeller",
+        "toPartId": "volute-casing",
+        "faultMode": "cavitation-erosion",
+        "severity": "warning",
+        "mechanism": "Disturbed tip clearance triggers localized vapor collapse on cutwater",
+        "symptom": "Audible gravel noise and volute wall pitting"
+      }
+    ]
+  },
+  "verificationReceipt": {
+    "engine": "sculta+bvh",
+    "watertight": true,
+    "minClearanceMm": 0,
+    "maxPenetrationMm": 0,
+    "passed": true,
+    "irHash": "09a04b14f83a",
+    "verifiedAt": "2026-12-11T07:10:12.823Z"
+  }
+}

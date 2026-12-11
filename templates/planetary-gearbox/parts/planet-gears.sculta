@@ -1,0 +1,12 @@
+units("mm")
+
+# 3x 12-tooth planet gears at orbit R=46.0 mm (0, 120, 240 deg) with 8.2 mm pin bores
+_p0 = gear(teeth=12, module=3.0, h=22, pressure_angle=20, bore=0)
+  | rot(0, 0, 15)
+  | cut(cyl(8.2, 30, segs=24))
+  | move(46.0, 0, 0)
+
+_p1 = _p0 | rot(0, 0, 120)
+_p2 = _p0 | rot(0, 0, 240)
+
+planet_gears = _p0 | add(_p1) | add(_p2)

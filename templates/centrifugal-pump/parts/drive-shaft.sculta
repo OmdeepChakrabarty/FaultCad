@@ -1,0 +1,8 @@
+units("mm")
+
+# Stepped drive shaft passing from impeller (-22) through bearing coupling (+176)
+_main = cyl(10.8, 198, segs=24) | rot(90, 0, 0) | move(0, 77, 0)
+_journal = cyl(14, 38, segs=24) | rot(90, 0, 0) | move(0, 108, 0)
+
+drive_shaft = _main
+  | add(_journal)

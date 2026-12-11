@@ -1,0 +1,9 @@
+units("mm")
+
+# Planet carrier spider plate (z in [14, 24]) + 3x 7.2 mm pins (1.0 mm clearance in 8.2 mm bores) + output shaft
+_spider = cyl(60, 10, segs=32) | move(0, 0, 19)
+_pin = cyl(7.2, 28, segs=24) | move(46.0, 0, 0)
+_pins = _pin | radial(3, r=0, axis=z)
+_output_shaft = cyl(14, 48, segs=24) | move(0, 0, 48)
+
+planet_carrier = _spider | add(_pins) | add(_output_shaft)

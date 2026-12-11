@@ -1,0 +1,12 @@
+units("mm")
+
+# 6-vane shrouded impeller inside volute cavity (y in [-20, +16], R=50)
+_back_shroud = cyl(50, 5, segs=32) | rot(90, 0, 0) | move(0, 13.5, 0)
+_hub = cyl(18, 28, segs=24) | rot(90, 0, 0) | move(0, 0, 0)
+_vane = box(5, 22, 34) | move(0, 1, 29) | radial(6, r=0, axis=y)
+_shaft_bore = cyl(11.1, 40, segs=24) | rot(90, 0, 0) | move(0, 0, 0)
+
+impeller = _back_shroud
+  | add(_hub)
+  | add(_vane)
+  | cut(_shaft_bore)

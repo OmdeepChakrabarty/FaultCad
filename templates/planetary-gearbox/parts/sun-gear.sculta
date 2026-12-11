@@ -1,0 +1,7 @@
+units("mm")
+
+# 18-tooth sun gear (m=3.0 -> pitch R=27, tip R=30) + integral input shaft
+_sun_teeth = gear(teeth=18, module=3.0, h=24, pressure_angle=20, bore=0) | move(0, 0, 0)
+_input_shaft = cyl(10, 44, segs=24) | move(0, 0, -34)
+
+sun_gear = _sun_teeth | add(_input_shaft)

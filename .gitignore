@@ -1,0 +1,9 @@
+node_modules/
+packages/*/dist/
+apps/*/dist/
+.vite/
+.faultcad-cache/
+*.tmp.glb
+playwright-report/
+test-results/
+.DS_Store
